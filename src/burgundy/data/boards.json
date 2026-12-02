@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "space_coords": [
+    [0, 0], [1, 0], [2, 0], [3, 0],
+    [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+    [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2],
+    [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3],
+    [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4],
+    [2, 5], [3, 5], [4, 5], [5, 5], [6, 5],
+    [3, 6], [4, 6], [5, 6], [6, 6]
+  ],
+  "boards": {
+    "1": [
+      ["animal", 6, 0], ["castle", 5, 1], ["castle", 4, 1], ["knowledge", 3, 2],
+      ["animal", 2, 0], ["animal", 1, 0], ["castle", 6, 1], ["knowledge", 5, 2], ["building", 4, 3],
+      ["animal", 5, 0], ["animal", 4, 0], ["building", 3, 4], ["knowledge", 1, 2], ["building", 2, 3], ["building", 3, 3],
+      ["ship", 6, 5], ["ship", 1, 5], ["ship", 2, 5], ["castle", 6, 6], ["ship", 5, 7], ["ship", 4, 7], ["ship", 1, 7],
+      ["building", 2, 8], ["building", 5, 8], ["mine", 4, 9], ["building", 3, 10], ["building", 1, 10], ["animal", 2, 11],
+      ["building", 6, 8], ["mine", 1, 9], ["knowledge", 2, 12], ["building", 5, 10], ["building", 6, 10],
+      ["mine", 3, 9], ["knowledge", 4, 12], ["knowledge", 1, 12], ["building", 3, 10]
+    ],
+    "2": [
+      ["ship", 6, 0], ["building", 5, 1], ["animal", 4, 2], ["castle", 3, 3],
+      ["animal", 2, 4], ["ship", 1, 0], ["building", 6, 1], ["animal", 5, 2], ["building", 4, 5],
+      ["animal", 5, 4], ["animal", 4, 4], ["animal", 3, 4], ["building", 1, 1], ["knowledge", 2, 6], ["building", 3, 5],
+      ["building", 6, 1], ["building", 1, 1], ["building", 2, 1], ["building", 6, 1], ["building", 5, 1], ["knowledge", 4, 6], ["castle", 1, 7],
+      ["knowledge", 2, 8], ["knowledge", 5, 8], ["mine", 4, 9], ["knowledge", 3, 10], ["mine", 1, 11], ["ship", 2, 12],
+      ["building", 6, 13], ["building", 1, 13], ["mine", 2, 9], ["knowledge", 5, 10], ["ship", 6, 12],
+      ["castle", 3, 14], ["ship", 4, 15], ["ship", 1, 15], ["castle", 3, 16]
+    ],
+    "3": [
+      ["animal", 6, 0], ["animal", 5, 0], ["animal", 4, 0], ["animal", 3, 0],
+      ["ship", 2, 1], ["ship", 1, 1], ["castle", 6, 2], ["ship", 5, 3], ["ship", 4, 3],
+      ["building", 5, 4], ["mine", 4, 5], ["knowledge", 3, 6], ["knowledge", 1, 6], ["ship", 2, 3], ["building", 3, 7],
+      ["building", 6, 4], ["building", 1, 4], ["knowledge", 2, 6], ["castle", 6, 8], ["knowledge", 5, 6], ["building", 4, 7], ["building", 1, 7],
+      ["building", 2, 4], ["building", 5, 4], ["knowledge", 4, 6], ["knowledge", 3, 6], ["building", 1, 7], ["building", 2, 7],
+      ["castle", 6, 9], ["animal", 1, 10], ["mine", 2, 11], ["mine", 5, 11], ["castle", 6, 12],
+      ["building", 3, 13], ["animal", 4, 10], ["ship", 1, 14], ["building", 3, 15]
+    ],
+    "4": [
+      ["castle", 6, 0], ["animal", 5, 1], ["building", 4, 2], ["ship", 3, 3],
+      ["animal", 2, 1], ["animal", 1, 1], ["building", 6, 2], ["ship", 5, 3], ["ship", 4, 3],
+      ["building", 5, 2], ["building", 4, 2], ["building", 3, 2], ["ship", 1, 3], ["castle", 2, 4], ["mine", 3, 5],
+      ["animal", 6, 6], ["animal", 1, 6], ["animal", 2, 6], ["knowledge", 6, 7], ["knowledge", 5, 7], ["mine", 4, 5], ["ship", 1, 8],
+      ["building", 2, 9], ["castle", 5, 10], ["knowledge", 4, 7], ["building", 3, 11], ["building", 1, 11], ["building", 2, 11],
+      ["building", 6, 9], ["mine", 1, 12], ["building", 2, 11], ["knowledge", 5, 13], ["knowledge", 6, 13],
+      ["ship", 3, 14], ["building", 4, 11], ["knowledge", 1, 13], ["castle", 3, 15]
+    ],
+    "5": [
+      ["animal", 6, 0], ["building", 5, 1], ["building", 4, 1], ["ship", 3, 2],
+      ["animal", 2, 0], ["animal", 1, 0], ["building", 6, 1], ["mine", 5, 3], ["mine", 4, 3],
+      ["building", 5, 4], ["castle", 4, 5], ["knowledge", 3, 6], ["ship", 1, 7], ["ship", 2, 7], ["ship", 3, 7],
+      ["building", 6, 4], ["building", 1, 4], ["animal", 2, 8], ["knowledge", 6, 6], ["castle", 5, 9], ["building", 4, 10], ["building", 1, 10],
+      ["knowledge", 2, 11], ["castle", 5, 12], ["animal", 4, 8], ["knowledge", 3, 6], ["ship", 1, 13], ["building", 2, 10],
+      ["building", 6, 14], ["animal", 1, 8], ["building", 2, 15], ["castle", 5, 16], ["ship", 6, 13],
+      ["knowledge", 3, 17], ["knowledge", 4, 17], ["building", 1, 15], ["mine", 3, 18]
+    ],
+    "6": [
+      ["knowledge", 6, 0], ["knowledge", 5, 0], ["castle", 4, 1], ["ship", 3, 2],
+      ["knowledge", 2, 0], ["building", 1, 3], ["building", 6, 3], ["ship", 5, 2], ["building", 4, 4],
+      ["animal", 5, 5], ["animal", 4, 5], ["mine", 3, 6], ["ship", 1, 2], ["building", 2, 4], ["building", 3, 4],
+      ["knowledge", 6, 7], ["building", 1, 8], ["building", 2, 8], ["castle", 6, 9], ["ship", 5, 2], ["building", 4, 4], ["building", 1, 4],
+      ["knowledge", 2, 7], ["building", 5, 8], ["building", 4, 8], ["mine", 3, 10], ["ship", 1, 2], ["building", 2, 4],
+      ["knowledge", 6, 7], ["mine", 1, 11], ["animal", 2, 12], ["animal", 5, 12], ["ship", 6, 2],
+      ["castle", 3, 13], ["animal", 4, 12], ["animal", 1, 12], ["castle", 3, 14]
+    ],
+    "7": [
+      ["knowledge", 6, 0], ["castle", 5, 1], ["castle", 4, 1], ["ship", 3, 2],
+      ["knowledge", 2, 0], ["animal", 1, 3], ["animal", 6, 3], ["animal", 5, 3], ["ship", 4, 2],
+      ["ship", 5, 4], ["mine", 4, 5], ["building", 3, 6], ["building", 1, 6], ["mine", 2, 7], ["animal", 3, 8],
+      ["ship", 6, 4], ["knowledge", 1, 9], ["building", 2, 6], ["building", 6, 6], ["building", 5, 6], ["animal", 4, 8], ["building", 1, 10],
+      ["building", 2, 11], ["knowledge", 5, 9], ["building", 4, 6], ["building", 3, 6], ["animal", 1, 8], ["building", 2, 10],
+      ["building", 6, 11], ["ship", 1, 12], ["mine", 2, 13], ["knowledge", 5, 14], ["building", 6, 10],
+      ["ship", 3, 12], ["castle", 4, 15], ["castle", 1, 15], ["knowledge", 3, 14]
+    ],
+    "8": [
+      ["building", 6, 0], ["building", 5, 0], ["ship", 4, 1], ["building", 3, 2],
+      ["ship", 2, 3], ["castle", 1, 4], ["knowledge", 6, 5], ["castle", 5, 6], ["building", 4, 2],
+      ["building", 5, 7], ["knowledge", 4, 8], ["mine", 3, 9], ["knowledge", 1, 5], ["knowledge", 2, 5], ["ship", 3, 10],
+      ["building", 6, 7], ["animal", 1, 11], ["knowledge", 2, 8], ["mine", 6, 9], ["animal", 5, 11], ["knowledge", 4, 5], ["building", 1, 12],
+      ["ship", 2, 13], ["animal", 5, 11], ["animal", 4, 11], ["animal", 3, 11], ["mine", 1, 14], ["building", 2, 12],
+      ["building", 6, 15], ["castle", 1, 16], ["animal", 2, 11], ["castle", 5, 17], ["ship", 6, 18],
+      ["building", 3, 15], ["ship", 4, 19], ["building", 1, 20], ["building", 3, 20]
+    ],
+    "9": [
+      ["building", 6, 0], ["building", 5, 0], ["castle", 4, 1], ["knowledge", 3, 2],
+      ["building", 2, 0], ["building", 1, 0], ["animal", 6, 3], ["animal", 5, 3], ["ship", 4, 4],
+      ["building", 5, 0], ["building", 4, 0], ["animal", 3, 3], ["animal", 1, 3], ["ship", 2, 4], ["ship", 3, 4],
+      ["castle", 6, 5], ["knowledge", 1, 6], ["knowledge", 2, 6], ["mine", 6, 7], ["ship", 5, 4], ["castle", 4, 8], ["knowledge", 1, 9],
+      ["ship", 2, 10], ["ship", 5, 10], ["knowledge", 4, 6], ["mine", 3, 7], ["building", 1, 11], ["animal", 2, 12],
+      ["knowledge", 6, 13], ["building", 1, 11], ["building", 2, 11], ["building", 5, 11], ["animal", 6, 12],
+      ["mine", 3, 14], ["castle", 4, 15], ["building", 1, 11], ["building", 3, 11]
+    ]
+  },
+  "depot_kinds": {
+    "1": ["beige", "blue"],
+    "2": ["yellow", "dgreen"],
+    "3": ["lgreen", "beige"],
+    "4": ["blue", "beige"],
+    "5": ["grey", "yellow"],
+    "6": ["beige", "lgreen"]
+  },
+  "black_draw_count": 4
+}

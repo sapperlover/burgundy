@@ -1,0 +1,155 @@
+from math import isfinite
+from random import Random
+
+import pytest
+
+torch = pytest.importorskip("torch")
+
+from burgundy import Action, BurgundyEnv, new_game, resample_future, state_to_dict, step
+from burgundy.ai import search, train
+from burgundy.ai.encoding import encode
+from burgundy.ai.network import PolicyValueNet
+from burgundy.ai.search import _chance_outcome, mcts_policy, predict
+from burgundy.ai.train import (
+    Example,
+    TrainConfig,
+    assign_ppo_targets,
+    collect_game,
+    load_checkpoint,
+    save_checkpoint,
+    update_model,
+)
+
+
+@pytest.fixture
+def cpu_model():
+    old_threads = torch.get_num_threads()
+    torch.set_num_threads(1)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(42)
+        yield PolicyValueNet(16).eval()
+    torch.set_num_threads(old_threads)
+
+
+def test_ppo_returns_follow_the_acting_seat():
+    request = BurgundyEnv().reset().request
+    decision = encode(request.observation, request.legal_actions)
+    examples = [
+        Example(decision, 0, 0, old_value=0.2),
+        Example(decision, 0, 0, old_value=0.3),
+        Example(decision, 1, 0, old_value=-0.4),
+    ]
+
+    assign_ppo_targets(examples, (1.0, -1.0), gae_lambda=0.5)
+    assert [example.value_target for example in examples] == pytest.approx([0.5, 0.7, -1.0])
+    assign_ppo_targets(examples, (1.0, -1.0), gae_lambda=1.0)
+    assert [example.value_target for example in examples] == pytest.approx([1.0, 1.0, -1.0])
+
+
+def test_resume_continues_game_schedule(tmp_path, monkeypatch, cpu_model):
+    seen = []
+
+    def collect(model, config, device, game_index):
+        seen.append((config.algorithm, config.seed, game_index))
+        return []
+
+    monkeypatch.setattr(train, "collect_game", collect)
+    monkeypatch.setattr(train, "update_model", lambda *args: {})
+    output = ["--output", str(tmp_path / "resume.pt")]
+    train.main(output + ["--algorithm", "mcts", "--width", "16", "--games", "2", "--seed", "13"])
+    train.main(output + ["--resume"])
+    assert seen == [("mcts", 13, index) for index in range(4)]
+    with pytest.raises(SystemExit) as error:
+        train.main(output + ["--resume", "--algorithm", "ppo"])
+    assert error.value.code == 2
+
+
+def test_search_cannot_see_the_opponents_private_castle(cpu_model, monkeypatch):
+    results = []
+    opposing_castles = []
+
+    def trace_step(state, action):
+        opening = state.phase == 0
+        events = step(state, action)
+        if opening and state.phase == 1:
+            opposing_castles.append(next(iter(state.players[0].estate)))
+        return events
+
+    monkeypatch.setattr(search, "step", trace_step)
+    samples = []
+    for action_index in (0, -1):
+        env = BurgundyEnv()
+        opening = env.reset(seed=19, board_ids=1, choose_starting_castles=True)
+        assert len(opening.request.legal_actions) > 1
+        second = env.step(opening.request.legal_actions[action_index]).request
+        assert second.player == 1
+        decision = encode(second.observation, second.legal_actions)
+        before = state_to_dict(env.state)
+        visits = mcts_policy(
+            env.state, second, decision, cpu_model, torch.device("cpu"),
+            Random(17), simulations=12,
+        )
+        assert state_to_dict(env.state) == before
+        assert float(visits.sum()) == pytest.approx(1.0)
+        results.append(visits)
+        samples.append(opposing_castles.copy())
+        opposing_castles.clear()
+    assert len(samples[0]) == 12
+    assert samples[0] == samples[1]
+    torch.testing.assert_close(*results, atol=0, rtol=0)
+
+
+def test_search_distinguishes_public_rolls_after_the_same_action():
+    state = new_game(seed=5)
+    state.current_player = state.round_order[-1]
+    state.turn_pos = 1
+    state.dice_used[state.current_player] = [True, True]
+    outcomes = set()
+    for seed in range(3):
+        branch = resample_future(state, seed)
+        step(branch, Action("end_turn"), check_legal=True)
+        assert branch.round == 2
+        outcomes.add(_chance_outcome(branch, state.phase, state.round))
+    assert len(outcomes) == 3
+
+
+@pytest.mark.parametrize("algorithm", ["ppo", "mcts"])
+def test_complete_self_play_update_and_checkpoint(tmp_path, cpu_model, algorithm):
+    device = torch.device("cpu")
+    config = TrainConfig(
+        algorithm=algorithm, width=16, seed=3, games=1, epochs=1,
+        batch_size=1000, simulations=2,
+    )
+    examples = collect_game(cpu_model, config, device, game_index=0)
+    assert len(examples) >= 100
+    assert {example.player for example in examples} == {0, 1}
+    assert all(0 <= example.action < len(example.decision.actions) for example in examples)
+    if algorithm == "mcts":
+        assert {example.value_target for example in examples} == {-1, 1}
+        assert all(float(example.policy_target.sum()) == pytest.approx(1.0) for example in examples)
+
+    before = [parameter.detach().clone() for parameter in cpu_model.parameters()]
+    optimizer = torch.optim.AdamW(cpu_model.parameters(), lr=config.learning_rate)
+    metrics = update_model(cpu_model, optimizer, examples, config, device, torch.Generator().manual_seed(7))
+    assert all(isfinite(metric) for metric in metrics.values())
+    assert any(not torch.equal(old, new) for old, new in zip(before, cpu_model.parameters(), strict=True))
+
+    path = tmp_path / "checkpoint.pt"
+    save_checkpoint(path, cpu_model, optimizer, config, completed=1)
+    checkpoint = load_checkpoint(path, device)
+    assert checkpoint["completed_iterations"] == 1
+    assert TrainConfig(**checkpoint["config"]) == config
+    restored = PolicyValueNet(config.width)
+    restored.load_state_dict(checkpoint["model"])
+    restored_optimizer = torch.optim.AdamW(restored.parameters())
+    restored_optimizer.load_state_dict(checkpoint["optimizer"])
+    assert restored_optimizer.state
+    expected, expected_value = predict(cpu_model, examples[0].decision, device)
+    actual, actual_value = predict(restored, examples[0].decision, device)
+    torch.testing.assert_close(expected, actual)
+    assert actual_value == pytest.approx(expected_value)
+
+    checkpoint["encoding_version"] = "incompatible"
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="encoding_version"):
+        load_checkpoint(path, device)

@@ -1,0 +1,1063 @@
+/**
+ *------
+ * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
+ * CastlesOfBurgundy implementation by fafa (with a little help from Nick Baker) - in public domain (all rights abandoned)
+ *
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ * See http://en.boardgamearena.com/#!doc/Studio for more information.
+ * -----
+ *
+ * castlesofburgundy.css
+ *
+ * CastlesOfBurgundy stylesheet
+ *
+ */
+
+/*
+    This is the CSS stylesheet of your game User Interface.
+    Note: on the production platform, this file will be compressed and comments will be removed.
+          Consequently, don't hesitate to put as many comments as necessary.
+*/
+
+@import url(../../../css/csslayer.css); /* Note: you must not use any @import directive other than this one */
+
+/********* You can start writing your CSS below this line: **********/
+
+#main_board .clickzone,
+.my_board .storage .clickzone,
+.my_board .goods_storage .goods,
+.my_board .cob_die.cob_available,
+.my_board .cob_possible .clickzone,
+.my_board .takeWorkers_button.cob_possible,
+.goods_choice,
+.goods_depot_clickzone,
+.move_up_button,
+.cob_zoomButton,
+#plPanelSettings_button {
+  cursor: pointer;
+}
+.cob_log_image {
+  display: inline-block;
+}
+#finalScoring,
+#availableBoards {
+  display: none;
+}
+#finalScoring th {
+  text-align: center;
+  font-weight: bold;
+}
+
+.avBoard_ctnr {
+  display: inline-block;
+  text-align: center;
+}
+#avBoard_ctnr_1 {
+  margin-right: 5px;
+}
+.avBoard {
+  position: relative;
+  width: 352.3px;
+  height: 316.3px;
+}
+#main_board {
+  display: inline-block;
+  width: 586px;
+  height: 585px;
+  margin-right: 3px;
+  position: relative;
+  background-image: url('img/mainBoard.jpg');
+  background-size: 100%;
+  color: black;
+}
+
+#whiteDie {
+  position: absolute;
+  width: 5.97%; /* 35px at zoom=1 */
+  height: 5.98%; /* 35px at zoom=1 */
+  left: 1.7%;
+  top: 5%;
+  background-position: 0% 100%;/* defaults to a white die when no background position fixed yet by JS */
+}
+#phase_ctnr {
+  position: absolute;
+/*   left: 7.9%; */
+  left: 10.4%;
+/*   top: 0.4%; */
+  top: 1.3%;
+/*   width: 29.9%; */
+  width: 27.5%;
+/*   height: 5.3%; */
+  height: 4.3%;
+}
+.cob_phase {
+  position: absolute;
+  width: 15.5%;
+  height: 100%;
+  box-sizing: border-box;
+  top: 0px;
+}
+.cob_phase.currentPhase {
+  border: 2px solid black;
+  border-radius: 50%;
+}
+#phaseA { left: 0%; }
+#phaseB { left: 21.1%; }
+#phaseC { left: 42.2%; }
+#phaseD { left: 63.3%; }
+#phaseE { left: 84.4%; }
+
+#goods_round_ctnr {
+  position: absolute;
+  left: 0.5%;
+  top: 15.2%;
+  width: 37.8%;
+  height: 6.8%;
+}
+
+.goods_round {
+  position: absolute;
+  width: 18.3%;
+  height: 100%;
+  top: 0px;
+}
+#goods_round_1 { left: 0%; }
+#goods_round_2 { left: 20.4%; }
+#goods_round_3 { left: 40.9%; }
+#goods_round_4 { left: 61.3%; }
+#goods_round_5 { left: 81.7%; }
+
+#mb_spaces_depots_ctnr {
+  position: absolute;
+  width: 97.3%;
+  height: 100%;
+  left: 1.4%;
+  top: 0%;
+}
+
+.goods_depot {
+  position: absolute;
+  width: 15.4%; /* 88px at zoom=1 */
+  height: 15.1%; /* 88px at zoom=1 */
+}
+.depot_zone {
+  position: absolute;
+  width: 45.5%;
+  height: 45.5%;
+}
+.goods_depot_clickzone {
+  display: none;
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  left: -9%;
+  top: -9%;
+  border-radius: 5%;
+}
+#goods_depot_1 { left: 42.2%; top: 21.3%; }
+#goods_depot_2 { left: 64.7%; top: 31.2%; }
+#goods_depot_3 { left: 64.7%; top: 53.8%; }
+#goods_depot_4 { left: 42.2%; top: 63.7%; }
+#goods_depot_5 { left: 19.9%; top: 53.8%; }
+#goods_depot_6 { left: 19.9%; top: 31.2%; }
+.depot_zone_0 { left: 0%; top: 0%; }
+.depot_zone_1 { left: 54.5%; top: 0%; }
+.depot_zone_2 { left: 0%; top: 54.5%; }
+.depot_zone_3 { left: 54.5%; top: 54.5%; }
+.depot_zone_4 { left: 10%; top: 28%; }
+.depot_zone_5 { left: 45%; top: 28%; }
+.goods {
+  background-size: auto 100%;
+}
+html.cob_1stEd .goods {
+  background-image: url('img/goods1st.jpg');
+}
+html.cob_2019Ed .goods {
+  background-image: url('img/goods2019.jpg');
+}
+.goods_real {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+.goods.cob_log_image,
+.goods_choice {
+  width: 30px;
+  height: 30px;
+}
+.goods_choice {
+  display: inline-block;
+  margin-left: 5px;
+}
+.goods.type_1 { background-position: 0% 0%; } 
+.goods.type_2 { background-position: 16.7% 0%; } 
+.goods.type_3 { background-position: 33.3% 0%; } 
+.goods.type_4 { background-position: 50% 0%; } 
+.goods.type_5 { background-position: 66.7% 0%; } 
+.goods.type_6 { background-position: 83.3% 0%; } 
+/*.goods.back { background-position: 100% 0%; } */
+.goods_sold .goods {
+  /*display: none;*/
+  background-position: 100% 0%;/* must be AFTER .goods.type_n rules */
+}
+
+#ordertrack {
+  position: absolute;
+  left: 63.3%;
+  top: 4.6%;
+  width: 35.6%;
+  height: 4.28%;
+}
+.ordertrack_spot {
+  position: absolute;
+  width: 12.2%;
+  height: 100%;
+}
+#ordertrack_0 { left: 0px; }
+#ordertrack_1 { left: 14.6%; }
+#ordertrack_2 { left: 29.3%; }
+#ordertrack_3 { left: 43.9%; }
+#ordertrack_4 { left: 58.5%; }
+#ordertrack_5 { left: 73.2%; }
+#ordertrack_6 { left: 87.8%; }
+.cob_disc {
+  width: 25px;
+  height: 25px;
+  background-image: url('img/discs.png');
+  background-size: auto 100%;
+}
+.cob_disc.c_ff0000 { background-position: 0% 0%; }
+.cob_disc.c_008000 { background-position: 33.3% 0%; }
+.cob_disc.c_0000ff { background-position: 66.7% 0%; }
+.cob_disc.c_000000 { background-position: 100% 0%; }
+
+#ship_order_ctnr {
+  position: absolute;
+  left: 62.3%;
+  top: 9.5%;
+  width: 37%; /* 213.86px at standard size */
+  height: 17%; /* 99.45px at standard size */
+  font-size: 14px;
+  overflow: hidden;
+  z-index: 1;
+}
+.pl_ship_order {
+    position: relative;
+    height: 25%; /* fixed size (24.86px at standard size) so that content can be set in % */
+    width: 100%;
+}
+.plName_ship_order_ctnr{
+  position: absolute;
+  left: 17.5%;
+  top: 9.8%;
+  width: 82.5%;
+  height: 80.4%; /* 20px at zoom=1 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.move_up_button {
+  position: relative;
+  width: 13.5%;
+  height: 80.4%; /* 20px at standard size */
+  left: 0%;
+  top: 9.8%;
+  background-image: url('img/icons_40.png');
+  background-size: auto 100%;
+  background-position: 0% 0%;
+}
+.cob_turn_played {
+  display: inline-block;
+  width: 0%;/* we shrink it instead of not displaying it because it helps to vertically align player name */
+  height: 100%; /* 20px at standard size */
+  vertical-align: middle;
+  background-image: url('img/icons_40.png');
+  background-size: auto 100%;
+  background-position: 22.3% 0%;
+}
+.cob_turn_played.visible {
+  width: 16.4%; /* 29px at standard size */
+}
+.plName_ship_order {
+  font-weight: bold;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#help_mboard_ctnr {
+  position: absolute;
+  width: 38.6%; /* 226.2px at standard size */
+  height: 23.3%; /* 136.3px at standard size */
+  left: 0%;
+  top: 75%;
+}
+#help_mboard_title {
+  position: absolute;
+  width: 84%;
+  height: 23%;
+  left: 16%;
+  top: 0%;
+  text-align: center;
+  font-weight: bold;
+  color: rgba(87,1,10,1);
+  font-size: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.help_mboard_button {
+  position: absolute;
+  cursor: pointer;
+  width: 12.8%; /* 29px at standard size */
+  height: 14.6%; /* 20px at standard size */
+  left: 1.6%;
+  background-image: url('img/icons_40.png');
+  background-size: auto 100%;
+}
+#help_mboard_button_prev {
+  top: 33.8%;
+  background-position: 77% 0%;
+}
+#help_mboard_button_next {
+  top: 74.3%;
+  background-position: 100% 0%;
+}
+#help_mboard {
+  position: absolute;
+  width: 84%; /* 190px at standard size */
+  height: 77%;
+  left: 16%;
+  top: 23%;
+  background-size: auto 100%;
+  background-position: 0% 0%;
+}
+html.cob_1stEd #help_mboard {
+  background-image: url('img/mbHelp1st.png');
+}
+html.cob_2019Ed #help_mboard {
+  background-image: url('img/mbHelp2019.png');
+}
+.help_mboard_slide {
+  display: none; /* will be table when class cob_visible is added */
+  table-layout: fixed;
+  position: absolute;
+  width: 94.7%; /* 179.9px at standard size */
+  height: 100%;
+  left: 2.63%;
+}
+.help_mboard_slide.cob_visible {
+  display: table;
+}
+.help_mboard_item {
+  display: table-cell;
+  height: 100%;
+  padding: 1%;
+}
+#help_mboard_slide_0 .help_mboard_item {
+  width: 98%;
+}
+#help_mboard_slide_1 .help_mboard_item,
+#help_mboard_slide_2 .help_mboard_item {
+  width: 23%;
+}
+.help_mboard_slide_colorblind .help_mboard_item {
+  width: 31.3%;
+  font-weight: 500;
+  font-size: 10px;
+  overflow-wrap: break-word;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#bonus_tiles_ctnr {
+  position: absolute;
+  width: 30%;
+  height: 25.8%; /*23.9%;*/
+  left: 67%;
+  top: 73.7%;
+}
+.bonus_tile {
+  background-size: 600%;
+}
+html.cob_1stEd .bonus_tile {
+  background-image: url('img/bonusTiles_1st.jpg');
+}
+html.cob_2019Ed #ebd-body.cob_2p .bonus_tile {
+  background-image: url('img/bonusTiles_2019_2p.png');
+}
+html.cob_2019Ed #ebd-body.cob_3p .bonus_tile {
+  background-image: url('img/bonusTiles_2019_3p.png');
+}
+html.cob_2019Ed #ebd-body.cob_4p .bonus_tile {
+  background-image: url('img/bonusTiles_2019_4p.png');
+}
+.cob_player_block .bonus_tile {
+  display: none;
+}
+#bonus_tiles_ctnr .bonus_tile {
+  position: absolute;
+}
+html.cob_1stEd #bonus_tiles_ctnr .bonus_tile.bonTile_large {
+  width: 23.1%; /* 40px at standard size */
+  height: 26.5%;
+}
+html.cob_2019Ed #bonus_tiles_ctnr .bonus_tile.bonTile_large {
+width: 37%; /* 65px at standard size */
+height: 32.45%; /* 49px at standard size */
+}
+html.cob_1stEd #bonus_tiles_ctnr .bonus_tile.bonTile_small {
+  width: 17.3%; /* 30px at standard size */
+  height: 19.9%;
+}
+html.cob_2019Ed #bonus_tiles_ctnr .bonus_tile.bonTile_small {
+width: 28.4%; /* 50px at standard size */
+height: 25%; /* 37.7px at standard size */
+}
+.player_board_content .bonus_tile {
+  display: inline-block;
+  margin-right: 8px;
+  width: 35px;
+  vertical-align: text-bottom;
+}
+html.cob_1stEd .player_board_content .bonus_tile {
+  height: 35px;
+}
+html.cob_2019Ed .player_board_content .bonus_tile {
+  height: 26.4px;
+}
+#bonTile_0 { background-position: 0% 0%; }
+#bonTile_1 { background-position: 20% 0%; }
+#bonTile_2 { background-position: 40% 0%; }
+#bonTile_3 { background-position: 60% 0%; }
+#bonTile_4 { background-position: 80% 0%; }
+#bonTile_5 { background-position: 100% 0%; }
+#bonTile_6 { background-position: 0% 100%; }
+#bonTile_7 { background-position: 20% 100%; }
+#bonTile_8 { background-position: 40% 100%; }
+#bonTile_9 { background-position: 60% 100%; }
+#bonTile_10 { background-position: 80% 100%; }
+#bonTile_11 { background-position: 100% 100%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_0 { left: 55%; top: 5%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_1 { left: 0%; top: 36.5%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_2 { left: 0%; top: 5%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_3 { left: 55%; top: 68%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_4 { left: 55%; top: 36.5%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_5 { left: 0%; top: 68%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_6 { left: 82.3%; top: 8.3%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_7 { left: 27.7%; top: 39.8%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_8 { left: 27.7%; top: 8.3%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_9 { left: 82.3%; top: 71.3%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_10 { left: 82.3%; top: 39.8%; }
+html.cob_1stEd #bonus_tiles_ctnr #bonTile_11 { left: 27.7%; top: 71.3%; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_0 { left: 56.5%; top: 0%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_1 { left: 6.5%; top: 33.5%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_2 { left: 6.5%; top: 0%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_3 { left: 56.5%; top: 67.2%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_4 { left: 56.5%; top: 33.5%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_5 { left: 6.5%; top: 67.2%; z-index: 2; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_6 { left: 60.8%; top: 3.7%; z-index: 1; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_7 { left: 10.8%; top: 37.2%; z-index: 1; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_8 { left: 10.8%; top: 3.7%; z-index: 1; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_9 { left: 60.8%; top: 70.9%; z-index: 1; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_10 { left: 60.8%; top: 37.2%; z-index: 1; }
+html.cob_2019Ed #bonus_tiles_ctnr #bonTile_11 { left: 10.8%; top: 70.9%; z-index: 1; }
+
+#discarded_tiles {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+}
+#discarded_tiles .tile {
+  display: none;
+}
+
+.cob_player_block {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 4px;
+  color: black;
+}
+.cob_player_board {
+  position: relative;
+  width: 361px;
+  height: 508px;
+  background-image: url('img/plBoard.jpg');
+  background-size: 100%;
+}
+.goods_storage_ctnr {
+  position: absolute;
+  left: 4.8%;
+  top: 1.5%; /* 7.6px at zoom=1 */
+  width: 51.9%; /* 187.36px at zoom=1 */
+  height: 13.6%;/* 69.1px at zoom=1 */
+}
+.goods_possMoveItems_ctnr {
+  position: absolute;
+  left: 0%;
+  top: 63.6%;
+  width: 100%;
+  height: 36.4%;
+}
+.goods_possMoveItems_ctnr .possMove_wrap {
+  width: 21.3%; /* 39.9px at zoom=1 */
+  height: 100%;
+  top: 0%;
+}
+.goods_storage,
+.goods_sold,
+.goods_sold_number {
+  position: absolute;
+  width: 21.3%; /* 39.9px at zoom=1 */
+}
+.goods_storage,
+.goods_sold {
+  height: 57.8%; /* 40px at zoom=1 */
+  top: 0%;
+}
+.goods_sold_number {
+  height: 70%;
+  top: 15%;
+/*  text-shadow: 1px 1px white;*/
+}
+.goods_possMoveBorder {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  left: -12.5%;
+  top: -12.5%;
+  border-radius: 15%;
+}
+.goods_sold_number_TT {
+  position: absolute;
+  width: 100%;
+  top: 6px;
+  color: white;
+  text-shadow: 1px 1px black;
+}
+.goods_storage_1,
+.possMove_wrap_gdsStorage_0 { left: 0%; }
+.goods_storage_2,
+.possMove_wrap_gdsStorage_1 { left: 26.2%; }
+.goods_storage_3,
+.possMove_wrap_gdsStorage_2 { left: 52.4%; }
+.goods_sold, .goods_sold_number { left: 78.6%; }
+.goods_sold_number,
+.goods_sold_number_TT {
+  font-weight: 900;
+  font-size: 24px;
+  text-align: center;
+  /*vertical-align: middle;*/
+  z-index: 2;
+}
+
+.estate {
+  position: absolute;
+  z-index: 1;
+  left: 1.5%;
+  top: 16.9%; /* 86px at zoom=1 */
+  width: 97.6%;
+  height: 62.3%; /* 316.5px at zoom=1 */
+}
+.estBg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+html.lightEstBg .estBg,
+html.lightEstBg .estSpBorders {
+  opacity: 0.6;
+}
+.estSpaces {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+}
+.estSpBorders {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background-image: url('img/estSpBorders.png');
+  background-size: 100%;
+}
+.estate, .estBg, .estSpaces, .estSpBorders {
+  border-radius: 28%;/* so that the top left corner of this div doesn't cover the take workers button, preventing it to be clicked */
+}
+
+.estSpaceBg,
+.mbSpaceBg {
+  position: absolute;
+  background-size: auto 100%;
+}
+
+.mbSpaceBg {
+  background-image: url('img/space_mb_bg.png');
+}
+.mbSpaceBg.beige { background-position: 0% 0%; }
+.mbSpaceBg.yellow { background-position: 14.3% 0%; }
+.mbSpaceBg.dgreen { background-position: 28.6% 0%; }
+.mbSpaceBg.grey { background-position: 42.9% 0%; }
+.mbSpaceBg.blue { background-position: 57.1% 0%; }
+.mbSpaceBg.lgreen { background-position: 71.4% 0%; }
+.mbSpaceBg.black { background-position: 85.7% 0%; }
+.mbSpaceBg.dgreengrey { background-position: 100% 0%; }
+
+.estSpaceBg {
+  background-image: url('img/space_background.png');
+  z-index: 1;
+}
+.estSpaceBg.building { background-position: -0.2% 0%; }
+.estSpaceBg.knowledge { background-position: 19.9% 0%; }
+.estSpaceBg.castle { background-position: 40% 0%; }
+.estSpaceBg.mine { background-position: 60% 0%; }
+.estSpaceBg.ship { background-position: 80.1% 0%; }
+.estSpaceBg.animal { background-position: 100.3% 0%; }
+
+.estSpaceBg_die {
+  position: absolute;
+  width: 42%;
+  height: 37.5%;
+  left: 29%;
+  top: 32.2%;
+  background-image: url('img/space_die_bg.png');
+  background-size: auto 100%;
+}
+.estSpaceBg_die.dieValue_1 { background-position: 0% 0%; }
+.estSpaceBg_die.dieValue_2 { background-position: 20% 0%; }
+.estSpaceBg_die.dieValue_3 { background-position: 40% 0%; }
+.estSpaceBg_die.dieValue_4 { background-position: 60% 0%; }
+.estSpaceBg_die.dieValue_5 { background-position: 80% 0%; }
+.estSpaceBg_die.dieValue_6 { background-position: 100% 0%; }
+
+.plBdNumber {
+  position: absolute;
+  left: 5%;
+  top: 63%; /* 320px at zoom=1 */
+  width: 4.99%; /* 18px at standard size */
+  height: 3.54%; /* 18px at standard size */
+  border: 2px solid black;
+  border-radius: 50%;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+  font-weight: bold;
+}
+.cob_actionHelp {
+  background-image: url('img/actionHelp.png');
+  background-size: auto 100%;
+}
+.ah_onBoard {
+  position: absolute;
+  left: 77%;
+  top: 60%;
+  width: 23%; /* 83px at zoom=1 */
+  height: 31%; /* 157.4px at zoom=1 */
+}
+.ah_ttip {
+  width: 250px;
+  height: 474px;
+}
+html.cob_1stEd .cob_actionHelp {
+  background-position: 0% 0%;
+}
+html.cob_2019Ed .cob_actionHelp {
+  background-position: 100% 0%;
+}
+html.cob_2019Ed .ah_ttip {
+  background-position: 100% 100%;
+  height: 390px;
+  background-size: auto 121.5%; /* keep image at its original dimension even if the top of the image is shrinked for 2019Ed tooltip */
+}
+
+.cob_die {
+  background-image: url('img/dice.png');
+  background-size: 600%;
+  border-radius: 25%;
+}
+.die_real {
+  position: absolute;
+  z-index: 2;
+  width: 9.7%;/* 35px at zoom=1 */
+  height: 6.9%;/* 35px at zoom=1 */
+  box-sizing: border-box;
+  background-origin: border-box;
+}
+/* Hide dice before first phase to avoid confusing players, because they've not been rolled yet */
+#overall-content.gamestate_setupChoices .die_real {
+  visibility: hidden;
+}
+.cob_die.cob_log_image {
+  width: 20px;
+  height: 20px;
+}
+.die1 {
+/*   left: 79.8%; */
+  top: 1.4%;
+}
+.die2 {
+/*   left: 89.2%; */
+  top: 9.4%;
+}
+.cob_die.cob_used {
+/*   top: 5.6%; */
+  left: 83%;
+  filter: brightness(0.8) contrast(60%);
+}
+.cob_die.cob_available {
+/*   top: 17%; */
+  left: 64%;
+}
+.cob_die.cob_selected {
+  border: 2px solid dodgerblue;
+}
+html.possMoves_all #overall-content.gamestate_playerAction .my_board .cob_die.cob_available:not(.cob_selected) {
+  border: 2px solid limegreen;
+}
+.border3.cob_selected {
+  border: 3px solid dodgerblue;
+}
+html.possMoves_all .border3.cob_possible:not(.cob_selected),
+html.possMoves_nonObvious .highlightNonObvious .border3.cob_possible:not(.cob_selected),
+.takeWorkers_button.cob_possible,
+.goods_depot_clickzone {
+  border: 3px solid limegreen;
+}
+/* TODO is it possible to set border-width with em units to avoid those complex selectors? */
+#ebd-body[data-border3Width='2'] .border3.cob_selected,
+html.possMoves_all #ebd-body[data-border3Width='2'] .border3.cob_possible:not(.cob_selected),/* TODO remove those :not(.cob_selected) */
+html.possMoves_nonObvious #ebd-body[data-border3Width='2'] .highlightNonObvious .border3.cob_possible:not(.cob_selected),
+#ebd-body[data-border3Width='2'] .takeWorkers_button.cob_possible,
+#ebd-body[data-border3Width='2'] .goods_depot_clickzone {
+  border-width: 2px;
+}
+#ebd-body[data-border3Width='4'] .border3.cob_selected,
+html.possMoves_all #ebd-body[data-border3Width='4'] .border3.cob_possible:not(.cob_selected),
+html.possMoves_nonObvious #ebd-body[data-border3Width='4'] .highlightNonObvious .border3.cob_possible:not(.cob_selected),
+#ebd-body[data-border3Width='4'] .takeWorkers_button.cob_possible,
+#ebd-body[data-border3Width='4'] .goods_depot_clickzone {
+  border-width: 4px;
+}
+#ebd-body[data-border3Width='5'] .border3.cob_selected,
+html.possMoves_all #ebd-body[data-border3Width='5'] .border3.cob_possible:not(.cob_selected),
+html.possMoves_nonObvious #ebd-body[data-border3Width='5'] .highlightNonObvious .border3.cob_possible:not(.cob_selected),
+#ebd-body[data-border3Width='5'] .takeWorkers_button.cob_possible,
+#ebd-body[data-border3Width='5'] .goods_depot_clickzone {
+  border-width: 5px;
+}
+#ebd-body[data-border3Width='6'] .border3.cob_selected,
+html.possMoves_all #ebd-body[data-border3Width='6'] .border3.cob_possible:not(.cob_selected),
+html.possMoves_nonObvious #ebd-body[data-border3Width='6'] .highlightNonObvious .border3.cob_possible:not(.cob_selected),
+#ebd-body[data-border3Width='6'] .takeWorkers_button.cob_possible,
+#ebd-body[data-border3Width='6'] .goods_depot_clickzone {
+  border-width: 6px;
+}
+#ebd-body[data-border2Width='1'] .cob_die.cob_selected,
+html.possMoves_all #ebd-body[data-border2Width='1'] #overall-content.gamestate_playerAction .my_board .cob_die.cob_available:not(.cob_selected),
+#ebd-body[data-border2Width='1'] .cob_phase.currentPhase,
+#ebd-body[data-border2Width='1'] .plBdNumber{
+  border-width: 1px;
+}
+#ebd-body[data-border2Width='3'] .cob_die.cob_selected,
+html.possMoves_all #ebd-body[data-border2Width='3'] #overall-content.gamestate_playerAction .my_board .cob_die.cob_available:not(.cob_selected),
+#ebd-body[data-border2Width='3'] .cob_phase.currentPhase,
+#ebd-body[data-border2Width='3'] .plBdNumber{
+border-width: 3px;
+}
+#ebd-body[data-border2Width='4'] .cob_die.cob_selected,
+html.possMoves_all #ebd-body[data-border2Width='4'] #overall-content.gamestate_playerAction .my_board .cob_die.cob_available:not(.cob_selected),
+#ebd-body[data-border2Width='4'] .cob_phase.currentPhase,
+#ebd-body[data-border2Width='4'] .plBdNumber{
+border-width: 4px;
+}
+.tile, .cob_space {
+  border-radius: 48% / 30%;/* So that the div doesn't cover other tiles (for tooltips when hovering). Overriden when .cob_possible or cob_selected, see below */
+}
+/* I use all those complex selectors instead of just setting a border-radius on .tile and .cob_space
+  because we need to set a border-radius ONLY when a border is visible, otherwise the border-radius
+  crops the corners of the tiles and space background. I think it would be better to implement these
+  borders and border-radius differently, but it's the end of development and I really don't have 
+  more time now. */
+.tile.cob_selected,
+html.possMoves_all .tile.cob_possible,
+html.possMoves_all .cob_space.cob_possible,
+html.possMoves_nonObvious .highlightNonObvious .tile.cob_possible,
+html.possMoves_nonObvious .highlightNonObvious .cob_space.cob_possible,
+.cob_space.cob_selected {
+  border-radius: 50%;
+}
+
+.cob_space,
+.estSpaceBg,
+.mbSpaceBg,
+#help_noTooltip_selector .tile,
+.tile_real {
+  width: 50px;
+  height: 56px;
+}
+.tile_tooltip {
+  width: 100px;
+  height: 112px;
+}
+.tile.cob_log_image {
+  width: 28px;
+  height: 32px;
+}
+.cob_space,
+.tile_real {
+  position: absolute;
+  box-sizing: border-box;
+}
+#discardedTiles_display .tile_real {
+  position: relative;
+  display: inline-block;
+  margin-right: 5px;
+}
+.tile {
+  background-size: 800%;
+  background-origin: border-box;
+}
+html.cob_1stEd .tile {
+  background-image: url('img/tiles1st.png');
+}
+html.cob_2019Ed .tile {
+  background-image: url('img/tiles2019.png');
+}
+.possMove_wrap {
+  display: none;
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+}
+html.possMovesWithWorkers_yes .possMove_wrap {
+  display: block;
+}
+.cob_space .possMove_wrap {
+  width: 100%; /* 50px at zoom=1 */
+  height: 45%; /* 25.2px at zoom=1 */
+  left: 0%;
+  top: 50%;
+}
+.cob_space.storage .possMove_wrap {
+  top: 110%;
+}
+#mb_spaces_depots_ctnr .possMove_wrap {
+  width: 8.53%; /* 50px at zoom=1 */
+  height: 4.31%; /* 25.2px at zoom=1 */
+}
+#ebd-body.cob_2p #possMove_wrap_depot_1, #ebd-body.cob_4p #possMove_wrap_depot_1 { left: 45.7%; top: 8%; }
+#ebd-body.cob_3p #possMove_wrap_depot_1 { left: 40%; top: 2%; }
+#ebd-body.cob_2p #possMove_wrap_depot_2, #ebd-body.cob_4p #possMove_wrap_depot_2 { left: 86.5%; top: 36%; }
+#ebd-body.cob_3p #possMove_wrap_depot_2 { left: 90%; top: 28%; }
+#ebd-body.cob_2p #possMove_wrap_depot_3, #ebd-body.cob_4p #possMove_wrap_depot_3 { left: 86.5%; top: 59%; }
+#ebd-body.cob_3p #possMove_wrap_depot_3 { left: 90%; top: 51%; }
+#ebd-body.cob_2p #possMove_wrap_depot_4, #ebd-body.cob_4p #possMove_wrap_depot_4 { left: 45.7%; top: 87.7%; }
+#ebd-body.cob_3p #possMove_wrap_depot_4 { left: 40%; top: 95%; }
+#ebd-body.cob_2p #possMove_wrap_depot_5, #ebd-body.cob_4p #possMove_wrap_depot_5 { left: 5%; top: 59%; }
+#ebd-body.cob_3p #possMove_wrap_depot_5 { left: 1%; top: 51%; }
+#ebd-body.cob_2p #possMove_wrap_depot_6, #ebd-body.cob_4p #possMove_wrap_depot_6 { left: 5%; top: 36%; }
+#ebd-body.cob_3p #possMove_wrap_depot_6 { left: 1%; top: 28%; }
+.possMove_item {
+  display: inline-block;
+  height: 100%;
+  margin: 0 2%;
+}
+.possMove_item.workers,
+.possMove_item.quMark {
+  width: 29.6%; /* 14.2px at zoom=1 */
+}
+.goods_possMoveItems_ctnr .possMove_item.workers,
+.goods_possMoveItems_ctnr .possMove_item.quMark {
+  width: 35.6%; /* 14.2px at zoom=1 */
+}
+.possMove_item.grCheck,
+.possMove_item.redCross {
+  width: 44.4%; /* 21.3px at zoom=1 */
+}
+.goods_possMoveItems_ctnr .possMove_item.grCheck,
+.goods_possMoveItems_ctnr .possMove_item.redCross {
+  width: 53.4%; /* 21.3px at zoom=1 */
+}
+
+.cob_space .clickzone,
+.tile .clickzone {
+  position: absolute;
+  width: 90%;
+  height: 85%;
+  left: 5%;
+  top: 7%;
+  border-radius: 45%;
+}
+.cob_space.storage {
+  top: 81.7%; /* 415px at zoom=1 */
+}
+#discardButton {
+  position: absolute;
+  left: 50%;
+  top: 92%; /* 467.4px at zoom=1 */
+  visibility: hidden;
+  max-width: 40%;
+  padding: 6px; /* is adjusted when changing zoom level */
+  margin: 0px; /* overrides .bgabutton 10px, so that % top positionning stays aligned when changing zoom level */
+}
+
+.plBoardCounters_ctnr {
+  position: absolute;
+  left: 2%;
+  top: 16.9%; /* 86px at zoom=1 */
+  width: 13.85%; /* 50px at standard size */
+  height: 17.2%; /* 87.4px at zoom=1, mais je sais pas pourquoi c'est autant et le contenu ne fait que 80% */
+}
+.cob_counterLine {
+  width: 100%; /* 50px at standard size */
+  height: 40%; /* 35px at standard size */
+}
+div.plBoardCounters {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 42.6%; /* 21.3px at standard size */
+  height: 100%;
+/*   margin: 0 10% 15% 0; */
+}
+span.plBoardCounters {
+  vertical-align: middle;
+  font-weight: 700;
+  font-size: 20px;
+}
+.plPanelItem {
+  display: inline-block;
+  white-space: nowrap;
+  min-width: 32px;
+  margin-right: 8px;
+  margin-top: 2px;
+}
+.plPanelIcon {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.workers,
+.silverlings,
+.grCheck,
+.redCross,
+.quMark {
+  background-image: url(img/counters.png);
+  background-size: auto 100%;
+}
+.workers {
+  background-position: 0% 0%;
+}
+.silverlings {
+  background-position: 20% 0%;
+}
+.quMark {
+  background-position: 40% 0%;
+}
+.grCheck {
+  background-position: 66.7% 0%;
+}
+.redCross {
+  background-position: 100% 0%;
+}
+.workers.plPanelIcon,
+.workers.cob_log_image,
+.silverlings.plPanelIcon,
+.silverlings.cob_log_image {
+  height: 23px;
+  width: 14px;
+}
+.plPanelSpan {
+  vertical-align: middle;
+}
+#plPanelSettings_button {
+  font-family: FontAwesome;
+  font-size: 2em;
+}
+#plPanelSettings_content {
+  font-size: 14px;
+}
+#plPanelSettings_content hr {
+  width: 60%;
+}
+.plPanelOneSetting_wrap {
+  margin-top: 8px;
+}
+#zoomLevelLabel {
+  margin-right: 5px;
+}
+/*#cobZoomSlider {
+  display: inline-block;
+}*/
+.cob_zoomButton {
+  font-weight: 900;
+}
+#zoomLevelValue {
+  border: 2px solid grey;
+  border-radius: 15%;
+  padding: 2px;
+}
+html[data-theme="light"] #zoomLevelValue {
+  background-color: white;
+}
+.takeWorkers_button {
+  position: absolute;
+  left: -20%;
+  top: -15%;
+  width: 110%;
+  height: 110%;
+  border-radius: 20%;
+}
+
+.soldGoodsTT_ctnr {
+  width: 90px;
+}
+.soldGoodsTT {
+  width: 40px;
+  height: 40px;
+  display: inline-block;
+  position: relative;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+.cob_ttipCell {
+  display: table-cell;
+  vertical-align: top;
+  padding: 4px;
+}
+.cob_ttipHeader {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.additionalSection {
+  display: none;
+}
+.additionalSection.cob_visible {
+  display: block;
+}
+.additionalSection_title.cob_closed::before {
+  content: "\025B8";
+}
+.additionalSection_title.cob_open::before {
+  content: "\025BE";
+}
+#help_noTooltip .tooltiptext {
+  max-width: 500px;
+}
+#help_noTooltip_selector .tile {
+  display: inline-block;
+}
+#help_noTooltip_selector_yellowTiles {
+  display: none;
+}
+
+.log.cob_cancel .roundedbox {
+  color: red;
+  background-color: sandybrown;
+  text-decoration: line-through;
+}
+
+#mediawiki_gamehelp_content li {
+   list-style: disc;
+}

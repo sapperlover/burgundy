@@ -1,0 +1,6189 @@
+{
+  "data_fingerprint": "0b8d3a2cd9966bac7b6ec91f0bcbb091d3b46106b9965a4f58b22359879c026a",
+  "final_state": {
+    "data_fingerprint": "0b8d3a2cd9966bac7b6ec91f0bcbb091d3b46106b9965a4f58b22359879c026a",
+    "ruleset": "burgundy-2011-base-2p-v4",
+    "schema_version": 2,
+    "state": {
+      "black_bag": [
+        6,
+        12,
+        13,
+        19,
+        33,
+        41,
+        55,
+        62,
+        68,
+        69,
+        75,
+        76,
+        83,
+        90,
+        95,
+        97,
+        124,
+        158,
+        161,
+        162
+      ],
+      "black_depot": [
+        40,
+        20
+      ],
+      "bonus_claims": {
+        "mine": [
+          1
+        ]
+      },
+      "bought": [
+        false,
+        false
+      ],
+      "current_player": 0,
+      "depots": {
+        "1": [
+          39
+        ],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [
+          70
+        ]
+      },
+      "dice": [
+        [
+          5,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "dice_used": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "discarded_tiles": [
+        27,
+        113,
+        88,
+        84,
+        30,
+        72,
+        98,
+        61,
+        15,
+        5,
+        14,
+        147,
+        156,
+        56,
+        35,
+        43,
+        18,
+        48,
+        26,
+        47,
+        66,
+        134,
+        109,
+        44,
+        29,
+        57,
+        125,
+        160,
+        136,
+        71,
+        38,
+        104,
+        10,
+        139,
+        117,
+        81,
+        34,
+        82,
+        159,
+        131,
+        108,
+        7,
+        151,
+        67,
+        0,
+        129,
+        96,
+        17,
+        155
+      ],
+      "game_over": true,
+      "goods_bag": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6
+      ],
+      "goods_depots": {
+        "1": [
+          4
+        ],
+        "2": [
+          3,
+          1,
+          3,
+          6,
+          2,
+          2
+        ],
+        "3": [
+          1
+        ],
+        "4": [
+          6,
+          6,
+          5,
+          5
+        ],
+        "5": [],
+        "6": [
+          5,
+          3,
+          3
+        ]
+      },
+      "last_events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 3,
+            "player": 1,
+            "silver": 3,
+            "workers": 3
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 5,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "knowledge": 0,
+            "knowledge_breakdown": {},
+            "player": 0,
+            "silver": 1,
+            "total": 36,
+            "unsold_goods": 1,
+            "workers": 1
+          },
+          "kind": "final_score"
+        },
+        {
+          "data": {
+            "knowledge": 0,
+            "knowledge_breakdown": {},
+            "player": 1,
+            "silver": 3,
+            "total": 52,
+            "unsold_goods": 5,
+            "workers": 2
+          },
+          "kind": "final_score"
+        },
+        {
+          "data": {
+            "occupied": [
+              14,
+              12
+            ],
+            "payoff": [
+              -1,
+              1
+            ],
+            "scores": [
+              36,
+              52
+            ],
+            "shipping_order": [
+              1,
+              0
+            ],
+            "winner": 1
+          },
+          "kind": "game_end"
+        }
+      ],
+      "pending": [],
+      "phase": 5,
+      "players": [
+        {
+          "board_id": 1,
+          "bonus_tiles": {},
+          "estate": {
+            "10": 79,
+            "11": 52,
+            "12": 94,
+            "16": 138,
+            "17": 152,
+            "18": 120,
+            "2": 118,
+            "23": 4,
+            "25": 54,
+            "26": 16,
+            "30": 106,
+            "31": 2,
+            "6": 121,
+            "9": 58
+          },
+          "goods": {
+            "3": 1
+          },
+          "points": 36,
+          "silver": 1,
+          "sold_goods": {
+            "2": 3,
+            "4": 1,
+            "6": 1
+          },
+          "storage": [
+            114
+          ],
+          "workers": 2
+        },
+        {
+          "board_id": 1,
+          "bonus_tiles": {
+            "mine": "large"
+          },
+          "estate": {
+            "11": 8,
+            "12": 85,
+            "18": 112,
+            "19": 146,
+            "20": 142,
+            "21": 145,
+            "24": 127,
+            "25": 22,
+            "29": 126,
+            "30": 107,
+            "33": 137,
+            "34": 100
+          },
+          "goods": {
+            "1": 2,
+            "4": 3
+          },
+          "points": 52,
+          "silver": 3,
+          "sold_goods": {
+            "3": 1,
+            "5": 2,
+            "6": 2
+          },
+          "storage": [
+            163,
+            105
+          ],
+          "workers": 5
+        }
+      ],
+      "result": {
+        "occupied": [
+          14,
+          12
+        ],
+        "payoffs": [
+          -1,
+          1
+        ],
+        "scores": [
+          36,
+          52
+        ],
+        "winner": 1
+      },
+      "rng": {
+        "algorithm": "splitmix64-v1",
+        "state": 1698748163617151895
+      },
+      "round": 5,
+      "round_goods": [
+        5,
+        4,
+        1,
+        2,
+        2
+      ],
+      "round_order": [
+        1,
+        0
+      ],
+      "ship_levels": [
+        1,
+        1
+      ],
+      "ship_positions": [
+        2,
+        3
+      ],
+      "shipping_order": [
+        1,
+        0
+      ],
+      "starting_castles": null,
+      "tile_bags": {
+        "animal": [
+          59,
+          60,
+          63,
+          64,
+          65,
+          73,
+          74,
+          77,
+          78,
+          80
+        ],
+        "building": [
+          1,
+          3,
+          9,
+          11,
+          21,
+          23,
+          24,
+          25,
+          28,
+          31,
+          32,
+          36,
+          37,
+          42,
+          45,
+          46,
+          49,
+          50,
+          51,
+          53
+        ],
+        "castle": [
+          110,
+          111,
+          115,
+          116,
+          119,
+          122,
+          123
+        ],
+        "knowledge": [
+          86,
+          87,
+          89,
+          91,
+          92,
+          93,
+          99,
+          101,
+          102,
+          103
+        ],
+        "mine": [
+          128,
+          130,
+          132,
+          133,
+          135
+        ],
+        "ship": [
+          140,
+          141,
+          143,
+          144,
+          148,
+          149,
+          150,
+          153,
+          154,
+          157
+        ]
+      },
+      "turn_pos": 1,
+      "white_die": 2
+    }
+  },
+  "initial_state": {
+    "data_fingerprint": "0b8d3a2cd9966bac7b6ec91f0bcbb091d3b46106b9965a4f58b22359879c026a",
+    "ruleset": "burgundy-2011-base-2p-v4",
+    "schema_version": 2,
+    "state": {
+      "black_bag": [
+        5,
+        6,
+        12,
+        13,
+        19,
+        20,
+        26,
+        33,
+        34,
+        40,
+        41,
+        47,
+        48,
+        55,
+        62,
+        68,
+        69,
+        75,
+        76,
+        82,
+        83,
+        90,
+        95,
+        97,
+        107,
+        108,
+        124,
+        125,
+        136,
+        137,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163
+      ],
+      "black_depot": [
+        98,
+        27,
+        54,
+        61
+      ],
+      "bonus_claims": {},
+      "bought": [
+        false,
+        false
+      ],
+      "current_player": 0,
+      "depots": {
+        "1": [
+          14,
+          146
+        ],
+        "2": [
+          84,
+          113
+        ],
+        "3": [
+          79,
+          30
+        ],
+        "4": [
+          152,
+          15
+        ],
+        "5": [
+          127,
+          88
+        ],
+        "6": [
+          8,
+          72
+        ]
+      },
+      "dice": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "dice_used": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "discarded_tiles": [],
+      "game_over": false,
+      "goods_bag": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6
+      ],
+      "goods_depots": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [
+          2
+        ],
+        "5": [],
+        "6": []
+      },
+      "last_events": [
+        {
+          "data": {
+            "board_ids": [
+              1,
+              1
+            ],
+            "first_player": 0,
+            "goods": [
+              {
+                "2": 1,
+                "4": 1,
+                "6": 1
+              },
+              {
+                "5": 1,
+                "6": 2
+              }
+            ],
+            "starting_castles": [
+              18,
+              18
+            ],
+            "workers": [
+              1,
+              2
+            ]
+          },
+          "kind": "setup"
+        },
+        {
+          "data": {
+            "black_depot": [
+              98,
+              27,
+              54,
+              61
+            ],
+            "depots": {
+              "1": [
+                14,
+                146
+              ],
+              "2": [
+                84,
+                113
+              ],
+              "3": [
+                79,
+                30
+              ],
+              "4": [
+                152,
+                15
+              ],
+              "5": [
+                127,
+                88
+              ],
+              "6": [
+                8,
+                72
+              ]
+            },
+            "phase": 1,
+            "round_goods": [
+              2,
+              5,
+              1,
+              3,
+              1
+            ]
+          },
+          "kind": "phase_setup"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 1,
+            "round": 1,
+            "white_die": 4
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 4,
+            "goods": 2
+          },
+          "kind": "goods_moved"
+        }
+      ],
+      "pending": [],
+      "phase": 1,
+      "players": [
+        {
+          "board_id": 1,
+          "bonus_tiles": {},
+          "estate": {
+            "18": 120
+          },
+          "goods": {
+            "2": 1,
+            "4": 1,
+            "6": 1
+          },
+          "points": 0,
+          "silver": 1,
+          "sold_goods": {},
+          "storage": [],
+          "workers": 1
+        },
+        {
+          "board_id": 1,
+          "bonus_tiles": {},
+          "estate": {
+            "18": 112
+          },
+          "goods": {
+            "5": 1,
+            "6": 2
+          },
+          "points": 0,
+          "silver": 1,
+          "sold_goods": {},
+          "storage": [],
+          "workers": 2
+        }
+      ],
+      "result": null,
+      "rng": {
+        "algorithm": "splitmix64-v1",
+        "state": 242678309088164571
+      },
+      "round": 1,
+      "round_goods": [
+        2,
+        5,
+        1,
+        3,
+        1
+      ],
+      "round_order": [
+        0,
+        1
+      ],
+      "ship_levels": [
+        2,
+        1
+      ],
+      "ship_positions": [
+        0,
+        0
+      ],
+      "shipping_order": [
+        0,
+        1
+      ],
+      "starting_castles": null,
+      "tile_bags": {
+        "animal": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          63,
+          64,
+          65,
+          66,
+          67,
+          70,
+          71,
+          73,
+          74,
+          77,
+          78,
+          80,
+          81
+        ],
+        "building": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          31,
+          32,
+          35,
+          36,
+          37,
+          38,
+          39,
+          42,
+          43,
+          44,
+          45,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53
+        ],
+        "castle": [
+          110,
+          111,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          121,
+          122,
+          123
+        ],
+        "knowledge": [
+          85,
+          86,
+          87,
+          89,
+          91,
+          92,
+          93,
+          94,
+          96,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          109
+        ],
+        "mine": [
+          126,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "ship": [
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          147,
+          148,
+          149,
+          150,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157
+        ]
+      },
+      "turn_pos": 0,
+      "white_die": 4
+    }
+  },
+  "metadata": {
+    "board_ids": [
+      1,
+      1
+    ],
+    "choose_starting_castles": false,
+    "first_player": 0,
+    "seed": 17,
+    "starting_castles": null
+  },
+  "ruleset": "burgundy-2011-base-2p-v4",
+  "schema_version": 2,
+  "steps": [
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 113
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": -1,
+            "player": 0,
+            "tile": 113,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [
+          2
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 1,
+            "goods": 2,
+            "player": 0,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 54
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 0,
+            "tile": 54
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 8
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": -1,
+            "player": 1,
+            "tile": 8,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [
+          5
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 2,
+            "count": 1,
+            "goods": 5,
+            "player": 1,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                6
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 1,
+            "round": 2,
+            "white_die": 1
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 1,
+            "goods": 5
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 25,
+        "tile": 54
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 25,
+            "tile": 54,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "points": 4,
+            "reason": "watchtower"
+          },
+          "kind": "points"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 127
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": -1,
+            "player": 1,
+            "tile": 127,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [
+          6
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 2,
+            "goods": 6,
+            "player": 1,
+            "points": 4,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 27
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 1,
+            "tile": 27
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 1,
+            "round": 3,
+            "white_die": 3
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 3,
+            "goods": 1
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 14
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 0,
+            "tile": 14,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 88
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": -1,
+            "player": 0,
+            "tile": 88,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 27,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 15
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 27,
+            "player": 1,
+            "tile": 15,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                2
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 1,
+            "round": 4,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 113,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 84
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 113,
+            "player": 0,
+            "tile": 84,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 88,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 79
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 88,
+            "player": 0,
+            "tile": 79,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 11,
+        "tile": 8
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 11,
+            "tile": 8,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "points": 11,
+            "region": 4,
+            "size": 1
+          },
+          "kind": "region_complete"
+        },
+        {
+          "data": {
+            "kind": "carpenter",
+            "player": 1
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "skip",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "kind": "carpenter",
+            "player": 1
+          },
+          "kind": "skip"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 1,
+            "round": 5,
+            "white_die": 5
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 5,
+            "goods": 1
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 84,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 152
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 84,
+            "player": 0,
+            "tile": 152,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 17,
+        "tile": 152
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 17,
+            "tile": 152,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "level": 1,
+            "order": [
+              0,
+              1
+            ],
+            "player": 0,
+            "position": 1
+          },
+          "kind": "ship_order"
+        },
+        {
+          "data": {
+            "kind": "ship_collect",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [
+          4
+        ],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          2
+        ],
+        "kind": "collect",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "counts": {
+              "2": 1
+            },
+            "depots": [
+              4
+            ],
+            "goods": [
+              2
+            ],
+            "player": 0
+          },
+          "kind": "collect"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 146
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 1,
+            "tile": 146,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 24,
+        "tile": 127
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 24,
+            "tile": 127,
+            "workers": 0
+          },
+          "kind": "place"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 1,
+            "player": 1,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 1,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "black_depot": [
+              48,
+              26,
+              5,
+              47
+            ],
+            "depots": {
+              "1": [
+                52,
+                147
+              ],
+              "2": [
+                109,
+                121
+              ],
+              "3": [
+                56,
+                43
+              ],
+              "4": [
+                156,
+                35
+              ],
+              "5": [
+                126,
+                85
+              ],
+              "6": [
+                18,
+                58
+              ]
+            },
+            "phase": 2,
+            "round_goods": [
+              1,
+              6,
+              5,
+              3,
+              3
+            ]
+          },
+          "kind": "phase_setup"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 2,
+            "round": 1,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 1
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 156
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": -1,
+            "player": 0,
+            "tile": 156,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 10,
+        "tile": 79
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 10,
+            "tile": 79,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "points": 3,
+            "reason": "animals"
+          },
+          "kind": "points"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 147
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 1,
+            "tile": 147,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": 15,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 5
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": 15,
+            "player": 1,
+            "tile": 5
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 5,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 35
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 5,
+            "player": 1,
+            "tile": 35,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 2,
+            "round": 2,
+            "white_die": 4
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 4,
+            "goods": 6
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 52
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 0,
+            "tile": 52,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 14,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 56
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 14,
+            "player": 0,
+            "tile": 56,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 147,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 43
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 147,
+            "player": 1,
+            "tile": 43,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 2,
+            "round": 3,
+            "white_die": 6
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 6,
+            "goods": 5
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 156,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 121
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 156,
+            "player": 0,
+            "tile": 121,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 56,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 109
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 56,
+            "player": 0,
+            "tile": 109,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 35,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 85
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 35,
+            "player": 1,
+            "tile": 85,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 43,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 126
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 43,
+            "player": 1,
+            "tile": 126,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                4,
+                5
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 2,
+            "round": 4,
+            "white_die": 6
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 6,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 11,
+        "tile": 52
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 11,
+            "tile": 52,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "points": 9,
+            "region": 4,
+            "size": 1
+          },
+          "kind": "region_complete"
+        },
+        {
+          "data": {
+            "player": 0,
+            "points": 4,
+            "reason": "watchtower"
+          },
+          "kind": "points"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 19,
+        "tile": 146
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 19,
+            "tile": 146,
+            "workers": 1
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "level": 2,
+            "order": [
+              1,
+              0
+            ],
+            "player": 1,
+            "position": 1
+          },
+          "kind": "ship_order"
+        },
+        {
+          "data": {
+            "kind": "ship_collect",
+            "player": 1
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [
+          1
+        ],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          5
+        ],
+        "kind": "collect",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "counts": {
+              "5": 1
+            },
+            "depots": [
+              1
+            ],
+            "goods": [
+              5
+            ],
+            "player": 1
+          },
+          "kind": "collect"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                6,
+                5
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 2,
+            "round": 5,
+            "white_die": 5
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 5,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 29,
+        "tile": 126
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 29,
+            "tile": 126,
+            "workers": 0
+          },
+          "kind": "place"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 12,
+        "tile": 85
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 12,
+            "tile": 85,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "subtype": "2"
+          },
+          "kind": "knowledge"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 58
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": -1,
+            "player": 0,
+            "tile": 58,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 9,
+        "tile": 58
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 9,
+            "tile": 58,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "points": 3,
+            "reason": "animals"
+          },
+          "kind": "points"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 2,
+            "player": 1,
+            "silver": 2,
+            "workers": 2
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 2,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "black_depot": [
+              107,
+              125,
+              160,
+              136
+            ],
+            "depots": {
+              "1": [
+                4,
+                142
+              ],
+              "2": [
+                100,
+                118
+              ],
+              "3": [
+                66,
+                44
+              ],
+              "4": [
+                138,
+                29
+              ],
+              "5": [
+                134,
+                94
+              ],
+              "6": [
+                16,
+                57
+              ]
+            },
+            "phase": 3,
+            "round_goods": [
+              3,
+              6,
+              4,
+              2,
+              4
+            ]
+          },
+          "kind": "phase_setup"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                5,
+                4
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 3,
+            "round": 1,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 66
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": -1,
+            "player": 1,
+            "tile": 66,
+            "workers": 3
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 107
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 1,
+            "tile": 107
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 134
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": -1,
+            "player": 1,
+            "tile": 134,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 94
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": -1,
+            "player": 0,
+            "tile": 94,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                6,
+                4
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 3,
+            "round": 2,
+            "white_die": 4
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 4,
+            "goods": 6
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 66,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 44
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 66,
+            "player": 1,
+            "tile": 44,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 134,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 142
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": 134,
+            "player": 1,
+            "tile": 142,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 6,
+        "tile": 121
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 6,
+            "tile": 121,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "castle",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 4
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 0,
+            "tile": 4,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 109,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 16
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": 109,
+            "player": 0,
+            "tile": 16,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 3,
+            "round": 3,
+            "white_die": 1
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 1,
+            "goods": 4
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 44,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 100
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 44,
+            "player": 1,
+            "tile": 100,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 26,
+        "tile": 16
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 26,
+            "tile": 16,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "church",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 118
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": -1,
+            "player": 0,
+            "tile": 118,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 12,
+        "tile": 94
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 12,
+            "tile": 94,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "subtype": "11"
+          },
+          "kind": "knowledge"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 3,
+            "round": 4,
+            "white_die": 6
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 6,
+            "goods": 2
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 30,
+        "tile": 107
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 30,
+            "tile": 107,
+            "workers": 1
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "subtype": "24"
+          },
+          "kind": "knowledge"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 23,
+        "tile": 4
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 23,
+            "tile": 4,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "warehouse",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          6
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 1,
+            "goods": 6,
+            "player": 0,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                5,
+                3
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 3,
+            "round": 5,
+            "white_die": 5
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 5,
+            "goods": 4
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [
+          5
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 2,
+            "count": 1,
+            "goods": 5,
+            "player": 1,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 34,
+        "tile": 100
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 34,
+            "tile": 100,
+            "workers": 1
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "subtype": "17"
+          },
+          "kind": "knowledge"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 138
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": -1,
+            "player": 0,
+            "tile": 138,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 2,
+            "player": 1,
+            "silver": 2,
+            "workers": 2
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 3,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "black_depot": [
+              34,
+              159,
+              82,
+              108
+            ],
+            "depots": {
+              "1": [
+                10,
+                139
+              ],
+              "2": [
+                96,
+                117
+              ],
+              "3": [
+                81,
+                22
+              ],
+              "4": [
+                145,
+                38
+              ],
+              "5": [
+                131,
+                104
+              ],
+              "6": [
+                7,
+                71
+              ]
+            },
+            "phase": 4,
+            "round_goods": [
+              5,
+              3,
+              6,
+              3,
+              4
+            ]
+          },
+          "kind": "phase_setup"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 4,
+            "round": 1,
+            "white_die": 4
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 4,
+            "goods": 5
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 20,
+        "tile": 142
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 20,
+            "tile": 142,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "level": 1,
+            "order": [
+              1,
+              0
+            ],
+            "player": 1,
+            "position": 2
+          },
+          "kind": "ship_order"
+        },
+        {
+          "data": {
+            "kind": "ship_collect",
+            "player": 1
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [
+          1
+        ],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          4
+        ],
+        "kind": "collect",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "counts": {
+              "4": 1
+            },
+            "depots": [
+              1
+            ],
+            "goods": [
+              4
+            ],
+            "player": 1
+          },
+          "kind": "collect"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 108
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 1,
+            "tile": 108
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 16,
+        "tile": 138
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 16,
+            "tile": 138,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "level": 2,
+            "order": [
+              0,
+              1
+            ],
+            "player": 0,
+            "position": 2
+          },
+          "kind": "ship_order"
+        },
+        {
+          "data": {
+            "kind": "ship_collect",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [
+          6
+        ],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          2,
+          3
+        ],
+        "kind": "collect",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "counts": {
+              "2": 1,
+              "3": 1
+            },
+            "depots": [
+              6
+            ],
+            "goods": [
+              2,
+              3
+            ],
+            "player": 0
+          },
+          "kind": "collect"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                6
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 4,
+            "round": 2,
+            "white_die": 6
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 6,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 139
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": -1,
+            "player": 0,
+            "tile": 139,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 2,
+        "tile": 118
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 2,
+            "tile": 118,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "castle",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          2
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 2,
+            "goods": 2,
+            "player": 0,
+            "points": 4,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 159
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 0,
+            "tile": 159
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 71
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": -1,
+            "player": 1,
+            "tile": 71,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 4,
+            "round": 3,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 6
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 38
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": -1,
+            "player": 0,
+            "tile": 38,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 22
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": -1,
+            "player": 1,
+            "tile": 22,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 71,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 104
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 71,
+            "player": 1,
+            "tile": 104,
+            "workers": 2
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                6,
+                1
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 4,
+            "round": 4,
+            "white_die": 6
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 6,
+            "goods": 3
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 38,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 10
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": 38,
+            "player": 0,
+            "tile": 10,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 104,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 145
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 104,
+            "player": 1,
+            "tile": 145,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                2,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 4,
+            "round": 5,
+            "white_die": 5
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 5,
+            "goods": 4
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 10,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 96
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 10,
+            "player": 0,
+            "tile": 96,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 139,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 131
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 139,
+            "player": 0,
+            "tile": 131,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 25,
+        "tile": 22
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 25,
+            "tile": 22,
+            "workers": 2
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "market",
+            "player": 1
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "skip",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "kind": "market",
+            "player": 1
+          },
+          "kind": "skip"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 7
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": -1,
+            "player": 1,
+            "tile": 7,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 2,
+            "player": 1,
+            "silver": 2,
+            "workers": 2
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 4,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "black_depot": [
+              163,
+              40,
+              137,
+              20
+            ],
+            "depots": {
+              "1": [
+                39,
+                155
+              ],
+              "2": [
+                105,
+                114
+              ],
+              "3": [
+                67,
+                2
+              ],
+              "4": [
+                151,
+                0
+              ],
+              "5": [
+                129,
+                106
+              ],
+              "6": [
+                17,
+                70
+              ]
+            },
+            "phase": 5,
+            "round_goods": [
+              5,
+              4,
+              1,
+              2,
+              2
+            ]
+          },
+          "kind": "phase_setup"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                6,
+                3
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 5,
+            "round": 1,
+            "white_die": 4
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 4,
+            "goods": 5
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 159,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 155
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 1,
+            "discard": 159,
+            "player": 0,
+            "tile": 155,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 131,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 67
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 131,
+            "player": 0,
+            "tile": 67,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 108,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 129
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 108,
+            "player": 1,
+            "tile": 129,
+            "workers": 2
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 7,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 151
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 7,
+            "player": 1,
+            "tile": 151,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": 151,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 163
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": 151,
+            "player": 1,
+            "tile": 163
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                5,
+                5
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 5,
+            "round": 2,
+            "white_die": 1
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 1,
+            "goods": 4
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 67,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 0
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 4,
+            "discard": 67,
+            "player": 0,
+            "tile": 0,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 0,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 106
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 5,
+            "discard": 0,
+            "player": 0,
+            "tile": 106,
+            "workers": 0
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 129,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 17
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 6,
+            "discard": 129,
+            "player": 1,
+            "tile": 17,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                4,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "order": [
+              0,
+              1
+            ],
+            "phase": 5,
+            "round": 3,
+            "white_die": 5
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 5,
+            "goods": 1
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": 96,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 2
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 3,
+            "discard": 96,
+            "player": 0,
+            "tile": 2,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 21,
+        "tile": 145
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 21,
+            "tile": 145,
+            "workers": 1
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "points": 8,
+            "region": 7,
+            "size": 3
+          },
+          "kind": "region_complete"
+        },
+        {
+          "data": {
+            "level": 1,
+            "order": [
+              1,
+              0
+            ],
+            "player": 1,
+            "position": 3
+          },
+          "kind": "ship_order"
+        },
+        {
+          "data": {
+            "kind": "ship_collect",
+            "player": 1
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [
+          5
+        ],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          1,
+          3,
+          4
+        ],
+        "kind": "collect",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "counts": {
+              "1": 2,
+              "3": 1,
+              "4": 2
+            },
+            "depots": [
+              5
+            ],
+            "goods": [
+              1,
+              3,
+              4
+            ],
+            "player": 1
+          },
+          "kind": "collect"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [
+          3
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 1,
+            "goods": 3,
+            "player": 1,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "buy",
+        "space": -1,
+        "tile": 137
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 0,
+            "discard": -1,
+            "player": 1,
+            "tile": 137
+          },
+          "kind": "buy"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                3,
+                3
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 5,
+            "round": 4,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 2
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 17,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 105
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 17,
+            "player": 1,
+            "tile": 105,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": 155,
+        "goods": [],
+        "kind": "take",
+        "space": -1,
+        "tile": 114
+      },
+      "events": [
+        {
+          "data": {
+            "depot": 2,
+            "discard": 155,
+            "player": 0,
+            "tile": 114,
+            "workers": 1
+          },
+          "kind": "take"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 30,
+        "tile": 106
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 30,
+            "tile": 106,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 0,
+            "subtype": "23"
+          },
+          "kind": "knowledge"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "dice": [
+              [
+                5,
+                4
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "order": [
+              1,
+              0
+            ],
+            "phase": 5,
+            "round": 5,
+            "white_die": 2
+          },
+          "kind": "round"
+        },
+        {
+          "data": {
+            "depot": 2,
+            "goods": 2
+          },
+          "kind": "goods_moved"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 33,
+        "tile": 137
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1,
+            "space": 33,
+            "tile": 137,
+            "workers": 1
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "player": 1,
+            "points": 8,
+            "region": 9,
+            "size": 3
+          },
+          "kind": "region_complete"
+        },
+        {
+          "data": {
+            "kind": "mine",
+            "player": 1,
+            "points": 5,
+            "size": "large"
+          },
+          "kind": "bonus"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 1,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 1
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 0,
+        "discard": -1,
+        "goods": [],
+        "kind": "place",
+        "space": 31,
+        "tile": 2
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0,
+            "space": 31,
+            "tile": 2,
+            "workers": 0
+          },
+          "kind": "place"
+        },
+        {
+          "data": {
+            "kind": "warehouse",
+            "player": 0
+          },
+          "kind": "pending"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [
+          4
+        ],
+        "kind": "sell",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "adjust_workers": 0,
+            "count": 1,
+            "goods": 4,
+            "player": 0,
+            "points": 2,
+            "silver": 1,
+            "workers": 0
+          },
+          "kind": "sell"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": 1,
+        "discard": -1,
+        "goods": [],
+        "kind": "workers",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "count": 2,
+            "player": 0,
+            "silver": 0
+          },
+          "kind": "workers"
+        }
+      ]
+    },
+    {
+      "action": {
+        "depot": -1,
+        "depots": [],
+        "die": -1,
+        "discard": -1,
+        "goods": [],
+        "kind": "end_turn",
+        "space": -1,
+        "tile": -1
+      },
+      "events": [
+        {
+          "data": {
+            "player": 0
+          },
+          "kind": "turn_end"
+        },
+        {
+          "data": {
+            "mines": 3,
+            "player": 1,
+            "silver": 3,
+            "workers": 3
+          },
+          "kind": "mine_income"
+        },
+        {
+          "data": {
+            "phase": 5,
+            "round": 5
+          },
+          "kind": "phase_end"
+        },
+        {
+          "data": {
+            "knowledge": 0,
+            "knowledge_breakdown": {},
+            "player": 0,
+            "silver": 1,
+            "total": 36,
+            "unsold_goods": 1,
+            "workers": 1
+          },
+          "kind": "final_score"
+        },
+        {
+          "data": {
+            "knowledge": 0,
+            "knowledge_breakdown": {},
+            "player": 1,
+            "silver": 3,
+            "total": 52,
+            "unsold_goods": 5,
+            "workers": 2
+          },
+          "kind": "final_score"
+        },
+        {
+          "data": {
+            "occupied": [
+              14,
+              12
+            ],
+            "payoff": [
+              -1,
+              1
+            ],
+            "scores": [
+              36,
+              52
+            ],
+            "shipping_order": [
+              1,
+              0
+            ],
+            "winner": 1
+          },
+          "kind": "game_end"
+        }
+      ]
+    }
+  ]
+}
