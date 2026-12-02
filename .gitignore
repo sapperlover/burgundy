@@ -1,10 +1,46 @@
+# Python environments, builds and tool output
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
 *.egg-info/
 .venv/
-build/
-dist/
-runtime/
-runs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+/build/
+/dist/
+/pytest-of-*/
+
+# Local workspace settings and secrets
+/.agents/
+/.aws/
+/.codex/
+/.idea/
+/.vscode/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Local training, evaluation and replay output
+/runs/
+/runtime/
+/archive/
+*.run/
+*.games/
+events.out.tfevents.*
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Keep compact reports, manifests and summaries under artifacts
+/artifacts/**/raw/
+/artifacts/**/*.npz
+/artifacts/**/*.npy
+/artifacts/**/*.jsonl
+/artifacts/**/*.jsonl.gz
+/artifacts/**/*.log
+/artifacts/**/*.gpu.csv

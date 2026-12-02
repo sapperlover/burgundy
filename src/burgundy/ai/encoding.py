@@ -17,9 +17,8 @@ import torch
 
 from ..catalog import BLACK_DRAW_COUNT, BOARDS, TILES
 from ..model import Action
+from . import ENCODING_VERSION
 
-
-ENCODING_VERSION = "burgundy-public-v1"
 
 TILE_KINDS = ("building", "animal", "knowledge", "castle", "mine", "ship")
 SPACE_KINDS = TILE_KINDS

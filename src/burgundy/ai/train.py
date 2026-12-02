@@ -3,24 +3,28 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, fields
 from math import log
 from pathlib import Path
 from random import Random
 from tempfile import NamedTemporaryFile
+from time import perf_counter
 
 import torch
 from torch.nn import functional as F
 from torch.nn.utils.rnn import pad_sequence
 
 from ..catalog import BOARDS, DATA_FINGERPRINT
-from ..env import BurgundyEnv
+from ..env import BurgundyEnv, DecisionRequest
 from ..identity import RULESET_ID, SCHEMA_VERSION
 from .encoding import ENCODING_VERSION, EncodedDecision, batch_decisions, encode
 from .network import PolicyValueNet
-from .search import mcts_policy, predict
+from .archive import decision_record
+from .run_files import derive_seed
+from .search import mcts_policies, predict_batch
 
 CHECKPOINT_IDENTITY = {
     "checkpoint_schema": 1,
@@ -42,6 +46,11 @@ class TrainConfig:
     batch_size: int = 128
     learning_rate: float = 3e-4
     simulations: int = 32
+    active_games: int = 4
+    holdout_games: int = 1
+    history_games: int = 4
+    eval_pairs: int = 1
+    eval_simulations: int = 4
 
 
 @dataclass(slots=True)
@@ -54,6 +63,14 @@ class Example:
     policy_target: torch.Tensor | None = None
     advantage: float = 0.0
     value_target: float = 0.0
+
+
+@dataclass(frozen=True, slots=True)
+class GameSpec:
+    index: int
+    seed: int
+    board: int | None
+    first_player: int
 
 
 def assign_ppo_targets(
@@ -77,39 +94,103 @@ def assign_ppo_targets(
         next_advantage = advantage
 
 
-def collect_game(
-    model: PolicyValueNet, config: TrainConfig, device: torch.device, game_index: int,
-) -> list[Example]:
-    seed = config.seed + game_index
-    rng = Random(seed ^ 0xB0670D)
-    env = BurgundyEnv()
-    timestep = env.reset(seed, config.board, game_index % 2, choose_starting_castles=True)
-    examples = []
-    model.eval()
-    while not timestep.terminated:
-        if len(examples) >= 1000:
-            raise RuntimeError(f"self-play seed {seed} exceeded 1000 decisions")
-        request = timestep.request
-        decision = encode(request.observation, request.legal_actions)
-        if config.algorithm == "ppo":
-            probs, value = predict(model, decision, device)
-            index = rng.choices(range(len(probs)), weights=probs.tolist(), k=1)[0]
-            examples.append(Example(decision, request.player, index, value, log(float(probs[index]))))
-        else:
-            probs = mcts_policy(
-                env.state, request, decision, model, device, rng,
-                simulations=config.simulations, explore=True,
-            )
-            index = rng.choices(range(len(probs)), weights=probs.tolist(), k=1)[0]
-            examples.append(Example(decision, request.player, index, policy_target=probs))
-        timestep = env.step(request.legal_actions[index])
-
-    if config.algorithm == "ppo":
-        assign_ppo_targets(examples, timestep.rewards)
+def _finish_examples(examples: list[Example], algorithm: str, rewards: tuple[float, float]) -> None:
+    if algorithm == "ppo":
+        assign_ppo_targets(examples, rewards)
     else:
         for example in examples:
-            example.value_target = timestep.rewards[example.player]
-    return examples
+            example.value_target = rewards[example.player]
+
+
+@dataclass(slots=True)
+class ActiveGame:
+    spec: GameSpec
+    env: BurgundyEnv
+    request: DecisionRequest
+    search_rng: Random
+    action_rng: Random
+    examples: list[Example]
+    records: list[dict]
+
+
+def collect_games(
+    model: PolicyValueNet,
+    config: TrainConfig,
+    device: torch.device,
+    specs: Iterable[GameSpec],
+    timings: dict[str, float],
+    *,
+    record: bool = True,
+) -> Iterator[ActiveGame]:
+    """Yield terminal games while batching the currently available decisions."""
+    for key in ("environment_seconds", "encoding_seconds", "policy_seconds", "record_seconds"):
+        timings.setdefault(key, 0.0)
+    model.eval()
+    waiting = iter(specs)
+    active = []
+    while True:
+        start = perf_counter()
+        while len(active) < config.active_games:
+            spec = next(waiting, None)
+            if spec is None:
+                break
+            env = BurgundyEnv()
+            request = env.reset(
+                spec.seed, spec.board, spec.first_player, choose_starting_castles=True,
+            ).request
+            active.append(ActiveGame(
+                spec, env, request, Random(derive_seed(spec.seed, "search")),
+                Random(derive_seed(spec.seed, "action")), [], [],
+            ))
+        timings["environment_seconds"] += perf_counter() - start
+        if not active:
+            return
+
+        requests = [game.request for game in active]
+        start = perf_counter()
+        encoded = [encode(request.observation, request.legal_actions) for request in requests]
+        timings["encoding_seconds"] += perf_counter() - start
+        start = perf_counter()
+        if config.algorithm == "ppo":
+            predictions = predict_batch(model, encoded, device, timings=timings)
+        else:
+            policies = mcts_policies(
+                [game.env.state for game in active], requests, encoded,
+                model, device, [game.search_rng for game in active],
+                simulations=config.simulations, explore=True, timings=timings,
+            )
+            predictions = [(policy, 0.0) for policy in policies]
+        timings["policy_seconds"] += perf_counter() - start
+
+        still_active = []
+        for game, decision, (probabilities, value) in zip(active, encoded, predictions, strict=True):
+            if len(game.examples) >= 1000:
+                raise RuntimeError(f"self-play seed {game.spec.seed} exceeded 1000 decisions")
+            index = game.action_rng.choices(range(len(probabilities)), weights=probabilities.tolist())[0]
+            old_log_prob = log(float(probabilities[index])) if config.algorithm == "ppo" else 0.0
+            target = probabilities if config.algorithm == "mcts" else None
+            game.examples.append(Example(decision, game.request.player, index, value, old_log_prob, target))
+            if record:
+                start = perf_counter()
+                game.records.append(decision_record(
+                    game.request, index, old_value=value, old_log_prob=old_log_prob, policy_target=target,
+                ))
+                timings["record_seconds"] += perf_counter() - start
+            start = perf_counter()
+            timestep = game.env.step(game.request.legal_actions[index])
+            timings["environment_seconds"] += perf_counter() - start
+            if timestep.terminated:
+                _finish_examples(game.examples, config.algorithm, timestep.rewards)
+                yield game
+            else:
+                game.request = timestep.request
+                still_active.append(game)
+        active = still_active
+
+
+def collect_game(model: PolicyValueNet, config: TrainConfig, device: torch.device, game_index: int) -> list[Example]:
+    spec = GameSpec(game_index, config.seed + game_index, config.board, game_index % 2)
+    return next(collect_games(model, config, device, [spec], defaultdict(float), record=False)).examples
 
 
 def update_model(
@@ -169,7 +250,9 @@ def update_model(
     return {name: total / (len(examples) * config.epochs) for name, total in totals.items()}
 
 
-def save_checkpoint(path: Path, model, optimizer, config: TrainConfig, completed: int) -> None:
+def save_checkpoint(
+    path: Path, model, optimizer, config: TrainConfig, completed: int, *, round_info: dict | None = None,
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     contents = {
         **CHECKPOINT_IDENTITY,
@@ -177,6 +260,7 @@ def save_checkpoint(path: Path, model, optimizer, config: TrainConfig, completed
         "completed_iterations": completed,
         "model": model.state_dict(),
         "optimizer": optimizer.state_dict(),
+        "round_info": round_info,
     }
     with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as handle:
         temporary_path = Path(handle.name)
@@ -209,13 +293,16 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--simulations", type=int, help="PUCT simulations per unforced decision")
+    parser.add_argument("--active-games", type=int, help="maximum games advanced together")
+    parser.add_argument("--holdout-games", type=int, help="frozen holdout games per run")
+    parser.add_argument("--history-games", type=int, help="maximum prior MCTS games reused per round")
+    parser.add_argument("--eval-pairs", type=int, help="fixed pairs per round and evaluation panel")
+    parser.add_argument("--eval-simulations", type=int, help="per-decision search budget in the search panel")
+    parser.add_argument("--offline-from", type=Path, help="existing MCTS run directory or output checkpoint")
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args(argv)
     if args.iterations < 1:
         parser.error("--iterations must be positive")
-    if args.output.exists() and not args.resume:
-        parser.error(f"{args.output} already exists; use --resume or another output path")
-
     device = torch.device(args.device)
     if device.type == "cpu":
         torch.set_num_threads(1)
@@ -223,43 +310,16 @@ def main(argv: list[str] | None = None) -> None:
         field.name: getattr(args, field.name) for field in fields(TrainConfig)
         if getattr(args, field.name) is not None
     }
-    checkpoint = None
-    completed = 0
-    if args.resume:
-        if not args.output.is_file():
-            parser.error(f"checkpoint does not exist: {args.output}")
-        checkpoint = load_checkpoint(args.output, device)
-        config = TrainConfig(**checkpoint["config"])
-        completed = checkpoint["completed_iterations"]
-        if any(getattr(config, name) != value for name, value in overrides.items()):
-            parser.error("resume uses the checkpoint's training configuration")
-    else:
-        config = TrainConfig(**overrides)
-    if min(config.width, config.games, config.epochs, config.batch_size, config.simulations) < 1:
-        parser.error("width, games, epochs, batch size and simulations must be positive")
-    if not 0 <= config.seed < 2**63 or not 0 < config.learning_rate < float("inf"):
-        parser.error("seed must be in [0, 2**63), and learning rate must be finite and positive")
+    from .experiment import run_experiment
 
-    torch.manual_seed(config.seed)
-    model = PolicyValueNet(config.width).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
-    if checkpoint is not None:
-        model.load_state_dict(checkpoint["model"])
-        optimizer.load_state_dict(checkpoint["optimizer"])
-
-    for iteration in range(completed, completed + args.iterations):
-        examples = []
-        start = iteration * config.games
-        for game_index in range(start, start + config.games):
-            examples.extend(collect_game(model, config, device, game_index))
-        generator = torch.Generator().manual_seed((config.seed + iteration) % 2**63)
-        metrics = update_model(model, optimizer, examples, config, device, generator)
-        save_checkpoint(args.output, model, optimizer, config, iteration + 1)
-        print(json.dumps({
-            "algorithm": config.algorithm, "iteration": iteration + 1, "games": config.games,
-            "decisions": len(examples), "checkpoint": str(args.output), **metrics,
-        }), flush=True)
+    try:
+        run_experiment(args.output, args.resume, overrides, args.iterations, device, args.offline_from)
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
+    # Keep one module instance when the experiment imports the trainer helpers.
+    import sys
+    sys.modules["burgundy.ai.train"] = sys.modules[__name__]
     main()

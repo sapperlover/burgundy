@@ -18,7 +18,7 @@ PYTHONPATH=src python scripts/random_selfplay.py --games 1 --seed 0 --replay run
 
 [使用指南](docs/guides/usage_zh-CN.md) 说明策略接口、状态存档、未来随机重采样和回放。完整流程验收以 1 号版图为主；其他基础版版图录入并做数据结构检查，未逐图做完整规则验收。验收事实见 [验证记录](docs/reports/engine_validation_zh-CN.md)。
 
-[AI 训练指南](docs/guides/ai_training_zh-CN.md) 提供启发式评测、PPO、MCTS 和断点恢复的命令。
+[AI 训练指南](docs/guides/ai_training_zh-CN.md) 提供 PPO、MCTS、离线训练和阶段恢复的命令。默认运行逐局归档、固定留出、配对评测和跨局批量推理。
 
 ## 仓库结构
 

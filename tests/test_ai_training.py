@@ -47,21 +47,113 @@ def test_ppo_returns_follow_the_acting_seat():
 
 
 def test_resume_continues_game_schedule(tmp_path, monkeypatch, cpu_model):
+    from burgundy.ai import experiment
+
     seen = []
 
-    def collect(model, config, device, game_index):
-        seen.append((config.algorithm, config.seed, game_index))
-        return []
+    def collect(directory, model, config, device, specs, teacher_sha, cache, *, holdout=False):
+        if not holdout:
+            seen.extend((config.algorithm, config.seed, spec.index, spec.seed) for spec in specs)
+        return [], {}
 
-    monkeypatch.setattr(train, "collect_game", collect)
-    monkeypatch.setattr(train, "update_model", lambda *args: {})
+    monkeypatch.setattr(experiment, "_collection", collect)
+    monkeypatch.setattr(experiment, "update_model", lambda *args: {})
     output = ["--output", str(tmp_path / "resume.pt")]
-    train.main(output + ["--algorithm", "mcts", "--width", "16", "--games", "2", "--seed", "13"])
+    train.main(output + ["--algorithm", "mcts", "--width", "16", "--games", "2", "--seed", "13", "--eval-pairs", "0"])
     train.main(output + ["--resume"])
-    assert seen == [("mcts", 13, index) for index in range(4)]
+    assert seen == [("mcts", 13, index, experiment.derive_seed(13, "training", index)) for index in range(4)]
     with pytest.raises(SystemExit) as error:
         train.main(output + ["--resume", "--algorithm", "ppo"])
     assert error.value.code == 2
+
+
+def test_resume_after_checkpoint_only_finishes_evaluation(tmp_path, monkeypatch, cpu_model):
+    from burgundy.ai import experiment
+
+    calls = []
+
+    def train_round(directory, folder, model, optimizer, config, device, number, parent_sha, cache, offline_paths):
+        calls.append("train")
+        return {"parent_sha256": parent_sha}
+
+    def evaluate(challenger, opponent, *, output_dir, **kwargs):
+        calls.append(output_dir.name)
+        if calls.count("search") == 1 and output_dir.name == "search":
+            raise RuntimeError("interrupted evaluation")
+        return {"pairs": 1, "games": 2, "win_rate": 0.5, "mean_score_margin": 0}
+
+    monkeypatch.setattr(experiment, "_train_round", train_round)
+    monkeypatch.setattr(experiment, "evaluate_specs", evaluate)
+    output = ["--output", str(tmp_path / "resume.pt")]
+    with pytest.raises(RuntimeError, match="interrupted evaluation"):
+        train.main(output + ["--width", "16", "--holdout-games", "0"])
+    assert calls == ["train", "direct", "search"]
+    assert not (tmp_path / "resume.pt").exists()
+    train.main(output + ["--resume"])
+    assert calls == ["train", "direct", "search", "direct", "search"]
+    assert (tmp_path / "resume.pt").exists()
+    assert (tmp_path / "resume.run/rounds/round-000001/summary.json").exists()
+
+
+def test_collection_resume_reconstructs_completed_games(tmp_path, monkeypatch, cpu_model):
+    from burgundy.ai import experiment
+
+    config = TrainConfig(width=16, games=2, active_games=1)
+    specs = [train.GameSpec(index, index + 12, 1, index) for index in (0, 1)]
+    original = experiment.collect_games
+    expected = []
+
+    def interrupt(model, config, device, specs, timings):
+        expected.extend(spec.index for spec in specs)
+        for game in original(model, config, device, specs, timings):
+            yield game
+            raise RuntimeError("interrupted collection")
+
+    monkeypatch.setattr(experiment, "collect_games", interrupt)
+    device = torch.device("cpu")
+    with pytest.raises(RuntimeError, match="interrupted collection"):
+        experiment._collection(tmp_path, cpu_model, config, device, specs, "f" * 64, experiment.GameCache(2))
+    assert expected == [0, 1]
+    assert (tmp_path / "game-000000000.json").exists()
+    monkeypatch.setattr(experiment, "collect_games", original)
+    examples, stats = experiment._collection(tmp_path, cpu_model, config, device, specs, "f" * 64, experiment.GameCache(2))
+    assert stats["new_games"] == 1
+    assert stats["games"] == 2
+    assert len(examples) >= 200
+
+
+def test_offline_consumes_committed_mcts_games_and_frozen_holdout(tmp_path, monkeypatch, cpu_model):
+    from burgundy.ai import experiment
+
+    sample_counts = []
+
+    def update(model, optimizer, examples, config, device, generator):
+        sample_counts.append(len(examples))
+        assert all(example.policy_target is not None for example in examples)
+        return {"policy_loss": 0.0, "value_loss": 0.0, "entropy": 0.0}
+
+    monkeypatch.setattr(experiment, "update_model", update)
+    source = tmp_path / "source.pt"
+    train.main([
+        "--output", str(source), "--algorithm", "mcts", "--width", "16",
+        "--games", "1", "--simulations", "1", "--eval-pairs", "0",
+    ])
+    round_path = tmp_path / "source.run/rounds/round-000001"
+    online = experiment.read_json(round_path / "validation.json")
+    assert online["available"] and len(online["probes"]) == 8
+    assert (round_path / "games/game-000000000.json").is_file()
+    assert (tmp_path / "source.run/holdout/game-000000000.json").is_file()
+
+    def unexpected_collection(*args, **kwargs):
+        pytest.fail("offline learning started self-play")
+
+    monkeypatch.setattr(experiment, "collect_games", unexpected_collection)
+    output = tmp_path / "offline.pt"
+    train.main(["--output", str(output), "--offline-from", str(source), "--width", "16", "--eval-pairs", "0"])
+    offline = experiment.read_json(tmp_path / "offline.run/rounds/round-000001/validation.json")
+    assert offline["positions"] == online["positions"]
+    assert [item["position"] for item in offline["probes"]] == [item["position"] for item in online["probes"]]
+    assert len(sample_counts) == 2 and sample_counts[0] == sample_counts[1] > 100
 
 
 def test_search_cannot_see_the_opponents_private_castle(cpu_model, monkeypatch):
