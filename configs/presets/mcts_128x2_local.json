@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "name": "本机单卡起步训练",
+    "purpose": "本机长期起步用的 128x2 MCTS 在线自迭代预设",
+    "seed_segment": "training: seed >= 0"
+  },
+  "algorithm": "mcts",
+  "width": 128,
+  "layers": 2,
+  "heads": 4,
+  "games": 256,
+  "active_games": 64,
+  "simulations": 128,
+  "search_backend": "native",
+  "epochs": 2,
+  "batch_size": 256,
+  "learning_rate": 1e-4,
+  "cache_mib": 1024,
+  "training_workers": 2,
+  "history_games": 1024,
+  "holdout_games": 64,
+  "eval_pairs": 100,
+  "eval_simulations": 64,
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

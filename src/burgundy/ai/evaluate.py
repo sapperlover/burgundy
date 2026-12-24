@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import time
 from pathlib import Path
@@ -19,8 +20,10 @@ from .heuristic import heuristic_action
 from .run_files import atomic_json as _atomic_json
 from .run_files import derive_seed as _derive_seed
 from .run_files import file_sha256 as _file_sha256
+from .run_files import read_committed_batches as _read_committed_batches
 from .run_files import read_json as _read_json
 from .run_files import run_lock as _run_lock
+from .writer import AsyncBatchCommitter, wait_for_writer
 
 
 _BUILTIN_POLICIES = {"heuristic", "random"}
@@ -29,11 +32,74 @@ _PAIRING_RULE = "same-env-seed-challenger-seat-swap-v1"
 _BOOTSTRAP_REPLICATES = 2000
 _BOOTSTRAP_CONFIDENCE = 0.95
 _MAX_DECISIONS = 1000
+_EVALUATION_BATCH_KIND = "evaluation-pairs"
 
 Policy = Callable[[BurgundyEnv, Any, Random], Any]
 
+_CONFIG_DEFAULTS = {
+    "challenger": "heuristic",
+    "opponent": "random",
+    "pairs": 4,
+    "seed": 100000,
+    "board": None,
+    "simulations": 0,
+    "opponent_simulations": 0,
+    "search_backend": "python",
+    "cpuct": 1.0,
+    "fpu_reduction": 0.3,
+    "max_round_crossings": 1,
+    "cpw_k": 1.0,
+    "cpw_alpha": 0.5,
+    "device": "cpu",
+    "output_dir": None,
+    "commit_pairs": 8,
+    "commit_seconds": 20.0,
+}
+_CONFIG_KEYS = frozenset(_CONFIG_DEFAULTS)
 
-def _policy(name: str, simulations: int, device_name: str) -> Policy:
+
+def _validate_search_backend(search_backend: str) -> None:
+    if search_backend not in ("python", "native"):
+        raise ValueError("search_backend must be 'python' or 'native'")
+
+
+def _load_config(path: Path) -> dict[str, Any]:
+    config = _read_json(path)
+    if not isinstance(config, dict):
+        raise ValueError(f"{path}: config must be a JSON object")
+    if "meta" in config and not isinstance(config["meta"], dict):
+        raise ValueError(f"{path}: meta must be a JSON object")
+    values = {key: value for key, value in config.items() if key != "meta"}
+    unknown = sorted(set(values) - _CONFIG_KEYS)
+    if unknown:
+        raise ValueError(f"{path}: unknown config key(s): {', '.join(unknown)}")
+    return values
+
+
+def _parse_fpu_reduction(value: str) -> float | None:
+    if value.strip().lower() == "none":
+        return None
+    try:
+        return float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(
+            "fpu reduction must be a number or 'none'",
+        ) from error
+
+
+def _policy(
+    name: str,
+    simulations: int,
+    device_name: str,
+    *,
+    cpuct: float = 1.0,
+    fpu_reduction: float | None = 0.3,
+    max_round_crossings: int = 1,
+    cpw_k: float = 1.0,
+    cpw_alpha: float = 0.5,
+    search_backend: str = "python",
+) -> Policy:
+    _validate_search_backend(search_backend)
     name = str(name)
     if name == "heuristic":
         return lambda env, request, rng: heuristic_action(request)
@@ -51,7 +117,20 @@ def _policy(name: str, simulations: int, device_name: str) -> Policy:
     if device.type == "cpu":
         torch.set_num_threads(1)
     checkpoint = load_checkpoint(Path(name), device)
-    model = PolicyValueNet(checkpoint["config"]["width"]).to(device)
+    config = checkpoint.get("config")
+    if not isinstance(config, dict) or "width" not in config:
+        raise ValueError("checkpoint config must contain width")
+    width = config["width"]
+    layers = config.get("layers", 2)
+    heads = config.get("heads", 4)
+    if any(
+        isinstance(value, bool) or not isinstance(value, int) or value < 1
+        for value in (width, layers, heads)
+    ):
+        raise ValueError("checkpoint width, layers and heads must be positive integers")
+    if width % heads != 0:
+        raise ValueError("checkpoint width must be divisible by heads")
+    model = PolicyValueNet(width, layers=layers, heads=heads).to(device)
     model.load_state_dict(checkpoint["model"])
     model.eval()
 
@@ -62,6 +141,9 @@ def _policy(name: str, simulations: int, device_name: str) -> Policy:
         if simulations:
             probabilities = mcts_policy(
                 env.state, request, decision, model, device, rng, simulations=simulations,
+                cpuct=cpuct, fpu_reduction=fpu_reduction,
+                max_round_crossings=max_round_crossings,
+                cpw_k=cpw_k, cpw_alpha=cpw_alpha, search_backend=search_backend,
             )
         else:
             probabilities, _ = predict(model, decision, device)
@@ -70,10 +152,52 @@ def _policy(name: str, simulations: int, device_name: str) -> Policy:
     return select
 
 
+def _validate_search_parameters(
+    cpuct: float,
+    fpu_reduction: float | None,
+    max_round_crossings: int,
+    cpw_k: float,
+    cpw_alpha: float,
+) -> None:
+    if (
+        isinstance(cpuct, bool) or not isinstance(cpuct, (int, float))
+        or not math.isfinite(cpuct) or cpuct <= 0
+    ):
+        raise ValueError("cpuct must be finite and positive")
+    if fpu_reduction is not None and (
+        isinstance(fpu_reduction, bool) or not isinstance(fpu_reduction, (int, float))
+        or not math.isfinite(fpu_reduction) or fpu_reduction < 0
+    ):
+        raise ValueError("fpu_reduction must be finite and nonnegative, or None")
+    if (
+        isinstance(max_round_crossings, bool) or not isinstance(max_round_crossings, int)
+        or max_round_crossings < 0
+    ):
+        raise ValueError("max_round_crossings must be a nonnegative integer")
+    if (
+        isinstance(cpw_k, bool) or not isinstance(cpw_k, (int, float))
+        or not math.isfinite(cpw_k) or cpw_k <= 0
+    ):
+        raise ValueError("cpw_k must be finite and positive")
+    if (
+        isinstance(cpw_alpha, bool) or not isinstance(cpw_alpha, (int, float))
+        or not math.isfinite(cpw_alpha) or not 0.0 <= cpw_alpha <= 1.0
+    ):
+        raise ValueError("cpw_alpha must be finite and in [0, 1]")
+
+
 def _validate_configuration(
     challenger: str, opponent: str, pairs: int, board: int | None,
     simulations: int, opponent_simulations: int,
+    *,
+    cpuct: float = 1.0,
+    fpu_reduction: float | None = 0.3,
+    max_round_crossings: int = 1,
+    cpw_k: float = 1.0,
+    cpw_alpha: float = 0.5,
+    search_backend: str = "python",
 ) -> None:
+    _validate_search_backend(search_backend)
     if not challenger or not opponent:
         raise ValueError("challenger and opponent must be nonempty")
     if pairs < 1:
@@ -89,6 +213,9 @@ def _validate_configuration(
             raise ValueError("a search budget requires a checkpoint")
         if name not in _BUILTIN_POLICIES and not Path(name).is_file():
             raise FileNotFoundError(f"checkpoint does not exist: {name}")
+    _validate_search_parameters(
+        cpuct, fpu_reduction, max_round_crossings, cpw_k, cpw_alpha,
+    )
 
 
 def _policy_identity(name: str) -> dict[str, Any]:
@@ -101,7 +228,11 @@ def _policy_identity(name: str) -> dict[str, Any]:
 def _evaluation_identity(
     challenger: str, opponent: str, *, pairs: int, seed: int, board: int | None,
     simulations: int, opponent_simulations: int, device: str,
+    cpuct: float = 1.0, fpu_reduction: float | None = 0.3,
+    max_round_crossings: int = 1, cpw_k: float = 1.0, cpw_alpha: float = 0.5,
+    search_backend: str = "python",
 ) -> tuple[dict[str, Any], str]:
+    _validate_search_backend(search_backend)
     identity = {
         "format": _EVALUATION_FORMAT,
         "challenger": _policy_identity(challenger),
@@ -116,7 +247,13 @@ def _evaluation_identity(
         "budget": {
             "challenger_simulations": int(simulations),
             "opponent_simulations": int(opponent_simulations),
+            "search_backend": search_backend,
             "device": str(device),
+            "cpuct": float(cpuct),
+            "fpu_reduction": None if fpu_reduction is None else float(fpu_reduction),
+            "max_round_crossings": int(max_round_crossings),
+            "cpw_k": float(cpw_k),
+            "cpw_alpha": float(cpw_alpha),
         },
         "pairing": _PAIRING_RULE,
     }
@@ -180,6 +317,10 @@ def _pair_path(output_dir: Path, pair_index: int) -> Path:
     return output_dir / "pairs" / f"pair-{pair_index:06d}.json"
 
 
+def _pairs_dir(output_dir: Path) -> Path:
+    return output_dir / "pairs"
+
+
 def _play_game(
     challenger: Policy, opponent: Policy, *, pair_seed: int, challenger_seat: int,
     board: int | None,
@@ -198,6 +339,8 @@ def _play_game(
             action = challenger(env, request, challenger_rng)
         else:
             action = opponent(env, request, opponent_rng)
+        if action not in request.legal_actions:
+            raise ValueError(f"evaluation seed {pair_seed} produced an illegal action")
         timestep = env.step(action)
         decisions += 1
 
@@ -239,38 +382,105 @@ def _play_pair(
     }
 
 
-def _load_pair(
-    path: Path, *, pair_index: int, pair_seed: int, configuration_sha256: str,
+def _validate_pair_record(
+    record: Any, *, source: str | Path, pair_index: int, pair_seed: int,
+    configuration_sha256: str, allow_incomplete: bool,
 ) -> dict[str, Any] | None:
-    record = _read_json(path)
     if not isinstance(record, dict):
-        raise ValueError(f"{path}: invalid evaluation pair")
+        raise ValueError(f"{source}: invalid evaluation pair")
     if record.get("configuration_sha256") != configuration_sha256:
-        raise ValueError(f"{path}: evaluation configuration does not match existing results")
+        raise ValueError(f"{source}: evaluation configuration does not match existing results")
     if record.get("pair_index") != pair_index or record.get("pair_seed") != pair_seed:
-        raise ValueError(f"{path}: evaluation pair identity does not match its filename")
+        raise ValueError(f"{source}: evaluation pair identity does not match its filename")
     games = record.get("games")
     completed = record.get("completed", isinstance(games, list) and len(games) == 2)
     if completed is not True:
-        return None
+        if allow_incomplete:
+            return None
+        raise ValueError(f"{source}: committed evaluation pair is incomplete")
     if not isinstance(games, list) or len(games) != 2:
-        raise ValueError(f"{path}: completed evaluation pair must contain two games")
+        raise ValueError(f"{source}: completed evaluation pair must contain two games")
     if [game.get("challenger_seat") for game in games if isinstance(game, dict)] != [0, 1]:
-        raise ValueError(f"{path}: evaluation pair did not swap seats")
+        raise ValueError(f"{source}: evaluation pair did not swap seats")
     for game in games:
         if not isinstance(game, dict):
-            raise ValueError(f"{path}: completed evaluation pair contains an invalid game")
+            raise ValueError(f"{source}: completed evaluation pair contains an invalid game")
         if game.get("completed") is not True:
-            return None
+            if allow_incomplete:
+                return None
+            raise ValueError(f"{source}: committed evaluation pair contains an incomplete game")
         scores = game.get("scores")
         if (
-            not isinstance(scores, list) or len(scores) != 2
-            or game.get("winner") not in (0, 1)
+            not isinstance(scores, (list, tuple)) or len(scores) != 2
+            or any(type(score) is not int for score in scores)
+            or type(game.get("winner")) is not int or game["winner"] not in (0, 1)
             or game.get("board") != record.get("board")
+            or game.get("board") not in BOARDS
+            or game.get("seed") != pair_seed
         ):
-            raise ValueError(f"{path}: invalid completed game result")
+            raise ValueError(f"{source}: invalid completed game result")
+        if scores[0] != scores[1] and game["winner"] != int(scores[1] > scores[0]):
+            raise ValueError(f"{source}: winner does not match the final scores")
         game["scores"] = tuple(scores)
     return record
+
+
+def _load_pair(
+    path: Path, *, pair_index: int, pair_seed: int, configuration_sha256: str,
+) -> dict[str, Any] | None:
+    return _validate_pair_record(
+        _read_json(path), source=path, pair_index=pair_index, pair_seed=pair_seed,
+        configuration_sha256=configuration_sha256, allow_incomplete=True,
+    )
+
+
+def _load_committed_pairs(
+    output_dir: Path, *, pairs: int, seed: int, configuration_sha256: str,
+) -> dict[int, dict[str, Any]]:
+    directory = _pairs_dir(output_dir)
+    committed = (
+        _read_committed_batches(directory, kind=_EVALUATION_BATCH_KIND)
+        if directory.is_dir() else {}
+    )
+    if not isinstance(committed, dict):
+        raise ValueError(f"{directory}: invalid committed evaluation batches")
+
+    records = {}
+    for index, record in committed.items():
+        if type(index) is not int or not 0 <= index < pairs:
+            raise ValueError(f"{directory}: committed evaluation pair id is out of range: {index!r}")
+        records[index] = _validate_pair_record(
+            record, source=f"{directory}/batch-*.json[{index}]", pair_index=index,
+            pair_seed=seed + index, configuration_sha256=configuration_sha256,
+            allow_incomplete=False,
+        )
+
+    for index in range(pairs):
+        path = _pair_path(output_dir, index)
+        if not path.is_file():
+            continue
+        record = _load_pair(
+            path, pair_index=index, pair_seed=seed + index,
+            configuration_sha256=configuration_sha256,
+        )
+        if record is None:
+            continue
+        if index in records:
+            raise ValueError(f"{path}: duplicate evaluation pair id {index}")
+        records[index] = record
+    return records
+
+
+def _validate_commit_options(commit_pairs: int, commit_seconds: float) -> None:
+    if type(commit_pairs) is not int or commit_pairs < 1:
+        raise ValueError("commit_pairs must be a positive integer")
+    if (
+        not isinstance(commit_seconds, (int, float))
+        or isinstance(commit_seconds, bool)
+        or not math.isfinite(commit_seconds)
+        or commit_seconds < 0
+    ):
+        raise ValueError("commit_seconds must be a finite nonnegative number")
 
 
 def _percentile(sorted_values: list[float], quantile: float) -> float:
@@ -424,8 +634,9 @@ def _write_summary(path: Path, summary: dict[str, Any]) -> None:
         if isinstance(previous, dict):
             current_comparable = dict(summary)
             previous_comparable = dict(previous)
-            current_comparable.pop("elapsed_seconds", None)
-            previous_comparable.pop("elapsed_seconds", None)
+            for invocation_key in ("elapsed_seconds", "new_pairs", "reused_pairs"):
+                current_comparable.pop(invocation_key, None)
+                previous_comparable.pop(invocation_key, None)
             current_json = json.dumps(
                 current_comparable, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
             )
@@ -439,17 +650,26 @@ def _write_summary(path: Path, summary: dict[str, Any]) -> None:
 
 def evaluate_specs(
     challenger: str, opponent: str, *, pairs: int, seed: int, board: int | None,
-    simulations: int = 0, opponent_simulations: int = 0, device: str = "cpu",
-    output_dir: Path | None = None,
+    simulations: int = 0, opponent_simulations: int = 0,
+    search_backend: str = "python", device: str = "cpu",
+    cpuct: float = 1.0, fpu_reduction: float | None = 0.3,
+    max_round_crossings: int = 1, cpw_k: float = 1.0, cpw_alpha: float = 0.5,
+    output_dir: Path | None = None, commit_pairs: int = 8,
+    commit_seconds: float = 20.0,
 ) -> dict:
     challenger = str(challenger)
     opponent = str(opponent)
     _validate_configuration(
         challenger, opponent, pairs, board, simulations, opponent_simulations,
+        search_backend=search_backend, cpuct=cpuct, fpu_reduction=fpu_reduction,
+        max_round_crossings=max_round_crossings, cpw_k=cpw_k, cpw_alpha=cpw_alpha,
     )
+    _validate_commit_options(commit_pairs, commit_seconds)
     identity, configuration_sha256 = _evaluation_identity(
         challenger, opponent, pairs=pairs, seed=seed, board=board,
         simulations=simulations, opponent_simulations=opponent_simulations, device=device,
+        cpuct=cpuct, fpu_reduction=fpu_reduction, search_backend=search_backend,
+        max_round_crossings=max_round_crossings, cpw_k=cpw_k, cpw_alpha=cpw_alpha,
     )
     if output_dir is None:
         output_dir = _default_output_dir(identity, configuration_sha256)
@@ -457,38 +677,49 @@ def evaluate_specs(
     started = time.perf_counter()
 
     with _run_lock(output_dir):
+        wait_for_writer(_pairs_dir(output_dir))
         _prepare_output(output_dir, identity, configuration_sha256)
-        records = {}
-        missing = []
-        for index in range(pairs):
-            pair_seed = seed + index
-            path = _pair_path(output_dir, index)
-            record = None
-            if path.exists():
-                record = _load_pair(
-                    path, pair_index=index, pair_seed=pair_seed,
-                    configuration_sha256=configuration_sha256,
-                )
-            if record is None:
-                missing.append((index, pair_seed, path))
-            else:
-                records[index] = record
+        records = _load_committed_pairs(
+            output_dir, pairs=pairs, seed=seed,
+            configuration_sha256=configuration_sha256,
+        )
+        missing = [
+            (index, seed + index) for index in range(pairs) if index not in records
+        ]
 
         if missing:
-            challenger_policy = _policy(challenger, simulations, device)
-            opponent_policy = _policy(opponent, opponent_simulations, device)
+            challenger_policy = _policy(
+                challenger, simulations, device, cpuct=cpuct, fpu_reduction=fpu_reduction,
+                max_round_crossings=max_round_crossings, cpw_k=cpw_k, cpw_alpha=cpw_alpha,
+                search_backend=search_backend,
+            )
+            opponent_policy = _policy(
+                opponent, opponent_simulations, device, cpuct=cpuct,
+                fpu_reduction=fpu_reduction, max_round_crossings=max_round_crossings,
+                cpw_k=cpw_k, cpw_alpha=cpw_alpha,
+                search_backend=search_backend,
+            )
             for entry in (identity["challenger"], identity["opponent"]):
                 digest = entry["checkpoint_sha256"]
                 if digest is not None and _file_sha256(Path(entry["spec"])) != digest:
                     raise RuntimeError(f"{entry['spec']}: checkpoint changed during evaluation")
-            for index, pair_seed, path in missing:
-                record = _play_pair(
-                    challenger_policy, opponent_policy, pair_index=index,
-                    pair_seed=pair_seed, board=board,
-                )
-                record["configuration_sha256"] = configuration_sha256
-                _atomic_json(path, record)
-                records[index] = record
+            with AsyncBatchCommitter(
+                _pairs_dir(output_dir), kind=_EVALUATION_BATCH_KIND,
+                count=commit_pairs, seconds=commit_seconds,
+            ) as committer:
+                for index, pair_seed in missing:
+                    record = _play_pair(
+                        challenger_policy, opponent_policy, pair_index=index,
+                        pair_seed=pair_seed, board=board,
+                    )
+                    record["configuration_sha256"] = configuration_sha256
+                    if board is not None and record["board"] != board:
+                        raise ValueError(f"{output_dir}: game used a different board from the protocol")
+                    records[index] = _validate_pair_record(
+                        record, source=output_dir, pair_index=index, pair_seed=pair_seed,
+                        configuration_sha256=configuration_sha256, allow_incomplete=False,
+                    )
+                    committer.add(index, record)
 
         ordered = [records[index] for index in range(pairs)]
         result = _summarize(ordered, pairs=pairs, seed=seed)
@@ -500,8 +731,16 @@ def evaluate_specs(
             "configuration_sha256": configuration_sha256,
             "simulations": simulations,
             "opponent_simulations": opponent_simulations,
+            "search_backend": search_backend,
+            "cpuct": cpuct,
+            "fpu_reduction": fpu_reduction,
+            "max_round_crossings": max_round_crossings,
+            "cpw_k": cpw_k,
+            "cpw_alpha": cpw_alpha,
             "device": device,
             "output_dir": str(output_dir),
+            "new_pairs": len(missing),
+            "reused_pairs": pairs - len(missing),
         })
         result["elapsed_seconds"] = time.perf_counter() - started
         _write_summary(output_dir / "summary.json", result)
@@ -510,26 +749,108 @@ def evaluate_specs(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--challenger", default="heuristic", help="heuristic, random, or checkpoint path")
-    parser.add_argument("--opponent", default="random", help="heuristic, random, or checkpoint path")
-    parser.add_argument("--pairs", type=int, default=4)
-    parser.add_argument("--seed", type=int, default=100000)
-    parser.add_argument("--board", type=int, choices=sorted(BOARDS))
-    parser.add_argument("--simulations", type=int, default=0, help="challenger PUCT budget")
-    parser.add_argument("--opponent-simulations", type=int, default=0, help="opponent PUCT budget")
-    parser.add_argument("--device", default="cpu")
-    parser.add_argument("--output-dir", type=Path, help="default: frozen identity under runtime/evaluations")
+    parser.add_argument("--config", type=Path, help="JSON defaults file")
+    parser.add_argument(
+        "--challenger", default=argparse.SUPPRESS,
+        help="heuristic, random, or checkpoint path",
+    )
+    parser.add_argument(
+        "--opponent", default=argparse.SUPPRESS,
+        help="heuristic, random, or checkpoint path",
+    )
+    parser.add_argument("--pairs", type=int, default=argparse.SUPPRESS)
+    parser.add_argument("--seed", type=int, default=argparse.SUPPRESS)
+    parser.add_argument("--board", type=int, choices=sorted(BOARDS), default=argparse.SUPPRESS)
+    parser.add_argument("--simulations", type=int, default=argparse.SUPPRESS, help="challenger PUCT budget")
+    parser.add_argument("--opponent-simulations", type=int, default=argparse.SUPPRESS, help="opponent PUCT budget")
+    parser.add_argument(
+        "--search-backend", choices=("python", "native"), default=argparse.SUPPRESS,
+        help="MCTS search implementation",
+    )
+    parser.add_argument("--cpuct", type=float, default=argparse.SUPPRESS, help="PUCT exploration constant")
+    parser.add_argument(
+        "--fpu-reduction", type=_parse_fpu_reduction, default=argparse.SUPPRESS,
+        help="unvisited-child FPU reduction, or 'none' for Q=0",
+    )
+    parser.add_argument(
+        "--max-round-crossings", type=int, default=argparse.SUPPRESS,
+        help="maximum small-round boundaries per simulation",
+    )
+    parser.add_argument("--cpw-k", type=float, default=argparse.SUPPRESS, help="CPW widening coefficient")
+    parser.add_argument("--cpw-alpha", type=float, default=argparse.SUPPRESS, help="CPW widening exponent")
+    parser.add_argument("--device", default=argparse.SUPPRESS)
+    parser.add_argument(
+        "--output-dir", type=Path, default=argparse.SUPPRESS,
+        help="default: frozen identity under runtime/evaluations",
+    )
+    parser.add_argument(
+        "--commit-pairs", type=int, default=argparse.SUPPRESS,
+        help="completed pairs per durable batch",
+    )
+    parser.add_argument(
+        "--commit-seconds", type=float, default=argparse.SUPPRESS,
+        help="maximum batch age in seconds",
+    )
     args = parser.parse_args(argv)
-    if args.pairs < 1:
+    settings = dict(_CONFIG_DEFAULTS)
+    if args.config is not None:
+        try:
+            settings.update(_load_config(args.config))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    for key in _CONFIG_KEYS:
+        if hasattr(args, key):
+            settings[key] = getattr(args, key)
+    if (
+        isinstance(settings["pairs"], bool)
+        or not isinstance(settings["pairs"], int)
+        or settings["pairs"] < 1
+    ):
         parser.error("--pairs must be positive")
-    for name, simulations in ((args.challenger, args.simulations), (args.opponent, args.opponent_simulations)):
-        if simulations < 0 or (simulations and name in {"heuristic", "random"}):
+    board = settings["board"]
+    if board is not None and board not in BOARDS:
+        parser.error(f"unknown board id: {board}")
+    for name_key, simulations_key in (
+        ("challenger", "simulations"), ("opponent", "opponent_simulations"),
+    ):
+        name = str(settings[name_key])
+        simulations = settings[simulations_key]
+        if (
+            isinstance(simulations, bool)
+            or not isinstance(simulations, int)
+            or simulations < 0
+            or (simulations and name in _BUILTIN_POLICIES)
+        ):
             parser.error("search budget must be nonnegative and requires a checkpoint")
+    if (
+        isinstance(settings["commit_pairs"], bool)
+        or not isinstance(settings["commit_pairs"], int)
+        or settings["commit_pairs"] < 1
+    ):
+        parser.error("--commit-pairs must be positive")
+    if (
+        isinstance(settings["commit_seconds"], bool)
+        or not isinstance(settings["commit_seconds"], (int, float))
+        or not math.isfinite(settings["commit_seconds"])
+        or settings["commit_seconds"] < 0
+    ):
+        parser.error("--commit-seconds must be finite and nonnegative")
     try:
+        _validate_search_backend(settings["search_backend"])
+        _validate_search_parameters(
+            settings["cpuct"], settings["fpu_reduction"], settings["max_round_crossings"],
+            settings["cpw_k"], settings["cpw_alpha"],
+        )
         result = evaluate_specs(
-            args.challenger, args.opponent, pairs=args.pairs, seed=args.seed, board=args.board,
-            simulations=args.simulations, opponent_simulations=args.opponent_simulations,
-            device=args.device, output_dir=args.output_dir,
+            settings["challenger"], settings["opponent"], pairs=settings["pairs"],
+            seed=settings["seed"], board=board, simulations=settings["simulations"],
+            opponent_simulations=settings["opponent_simulations"],
+            search_backend=settings["search_backend"], device=settings["device"],
+            cpuct=settings["cpuct"], fpu_reduction=settings["fpu_reduction"],
+            max_round_crossings=settings["max_round_crossings"],
+            cpw_k=settings["cpw_k"], cpw_alpha=settings["cpw_alpha"],
+            output_dir=settings["output_dir"],
+            commit_pairs=settings["commit_pairs"], commit_seconds=settings["commit_seconds"],
         )
     except (FileNotFoundError, ValueError) as error:
         parser.error(str(error))

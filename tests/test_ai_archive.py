@@ -10,17 +10,27 @@ import pytest
 torch = pytest.importorskip("torch")
 
 from burgundy.ai import run_files
-from burgundy.ai.archive import ArchivedDecision, decision_record, load_game, write_game
+from burgundy.ai.archive import (
+    ArchivedDecision,
+    decision_record,
+    game_document,
+    load_game,
+    load_game_document,
+    write_game,
+)
 from burgundy.ai.encoding import EncodedDecision
 from burgundy.ai.run_files import (
+    BatchCommitter,
     append_jsonl,
     atomic_json,
     derive_seed,
     file_sha256,
+    read_batch,
     read_json,
     run_lock,
 )
-from burgundy.env import BurgundyEnv
+from burgundy.env import BurgundyEnv, DecisionRequest
+from burgundy.model import Action
 from burgundy.model import GameResult
 from burgundy.serialization import action_to_dict
 
@@ -138,10 +148,152 @@ def test_decision_record_keeps_semantics_without_large_tensors():
     assert record["old_value"] == pytest.approx(0.125)
     assert record["old_log_prob"] == pytest.approx(-0.75)
     assert record["policy_target"] == target
+    assert record["simulations"] == 0
+    assert record["policy_weight"] == 1.0
+    assert record["root_value_sum"] == 0.0
+    assert record["root_visits"] == 0
     json.dumps(record, allow_nan=False)
 
     with pytest.raises(IndexError):
         decision_record(request, len(request.legal_actions))
+
+
+def test_decision_record_search_defaults_follow_forced_status():
+    request = BurgundyEnv().reset(3).request
+    nonforced = decision_record(request, 0)
+    forced_request = DecisionRequest(
+        request.player, request.observation, (request.legal_actions[0],),
+    )
+    forced = decision_record(forced_request, 0)
+    assert nonforced["policy_weight"] == 1.0
+    assert forced["policy_weight"] == 0.0
+
+    weighted = decision_record(
+        request, 0, simulations=4, policy_weight=0.25,
+        root_value_sum=-1.5, root_visits=3,
+    )
+    assert weighted["simulations"] == 4
+    assert weighted["policy_weight"] == 0.25
+    assert weighted["root_value_sum"] == -1.5
+    assert weighted["root_visits"] == 3
+
+    with pytest.raises(ValueError, match="forced decision"):
+        decision_record(forced_request, 0, policy_target=[1.0], simulations=1)
+    with pytest.raises(ValueError, match="forced decision"):
+        decision_record(forced_request, 0, policy_weight=1.0)
+    with pytest.raises(ValueError, match="policy_weight"):
+        decision_record(request, 0, policy_weight=1.1)
+
+
+def test_archive_v2_search_metadata_round_trip(tmp_path):
+    seed = 53
+    env, records = _play_random_game(seed, "mcts")
+    records[0] = {
+        **records[0],
+        "simulations": 4,
+        "policy_weight": 0.75,
+        "root_value_sum": -1.5,
+        "root_visits": 3,
+    }
+    path = tmp_path / "v2.json"
+    document = game_document(
+        algorithm="mcts", game_index=3, seed=seed, board=1, first_player=1,
+        behavior_sha256="9" * 64, decisions=records, result=env.state.result,
+    )
+    write_game(
+        path, algorithm="mcts", game_index=3, seed=seed, board=1, first_player=1,
+        behavior_sha256="9" * 64, decisions=records, result=env.state.result,
+    )
+    assert document["archive_schema"] == 2
+    game = load_game(path)
+    archived = game.decisions[0]
+    assert archived.simulations == 4
+    assert archived.policy_weight == pytest.approx(0.75)
+    assert archived.root_value_sum == pytest.approx(-1.5)
+    assert archived.root_visits == 3
+    assert load_game_document(document, path=path).decisions[0].simulations == 4
+
+
+def test_archive_v2_rejects_invalid_search_metadata(tmp_path):
+    seed = 59
+    env, records = _play_random_game(seed, "mcts")
+    document = game_document(
+        algorithm="mcts", game_index=4, seed=seed, board=1, first_player=1,
+        behavior_sha256="8" * 64, decisions=records, result=env.state.result,
+    )
+    path = tmp_path / "bad-v2.json"
+    assert load_game_document(document, path=path).decisions
+
+    def reject(field, value):
+        tampered = deepcopy(document)
+        tampered["decisions"][0][field] = value
+        with pytest.raises(ValueError):
+            load_game_document(tampered, path=path)
+
+    reject("simulations", -1)
+    reject("simulations", 1.5)
+    reject("simulations", True)
+    reject("root_visits", -1)
+    reject("root_visits", 1.5)
+    reject("root_value_sum", float("inf"))
+    reject("policy_weight", -0.1)
+    reject("policy_weight", 1.1)
+    reject("policy_weight", float("nan"))
+
+    zero_visits = deepcopy(document)
+    zero_visits["decisions"][0]["root_visits"] = 0
+    zero_visits["decisions"][0]["root_value_sum"] = 0.5
+    with pytest.raises(ValueError, match="root_value_sum"):
+        load_game_document(zero_visits, path=path)
+
+    too_large = deepcopy(document)
+    too_large["decisions"][0].update(
+        simulations=3, root_visits=2, root_value_sum=2.5,
+    )
+    with pytest.raises(ValueError, match="too large"):
+        load_game_document(too_large, path=path)
+
+    insufficient = deepcopy(document)
+    insufficient["decisions"][0].update(
+        simulations=1, root_visits=2, root_value_sum=0.5,
+    )
+    with pytest.raises(ValueError, match="at least root_visits"):
+        load_game_document(insufficient, path=path)
+
+    ppo_env, ppo_records = _play_random_game(seed, "ppo")
+    ppo_document = game_document(
+        algorithm="ppo", game_index=4, seed=seed, board=1, first_player=1,
+        behavior_sha256="8" * 64, decisions=ppo_records, result=ppo_env.state.result,
+    )
+    for updates in (
+        {"simulations": 1},
+        {"simulations": 1, "root_visits": 1, "root_value_sum": 0.0},
+        {"simulations": 1, "root_visits": 1, "root_value_sum": 0.5},
+    ):
+        tampered = deepcopy(ppo_document)
+        tampered["decisions"][0].update(updates)
+        with pytest.raises(ValueError, match="PPO"):
+            load_game_document(tampered, path=path)
+
+
+def test_archive_v2_rejects_old_schema_and_decision_fields(tmp_path):
+    seed = 61
+    env, records = _play_random_game(seed, "ppo")
+    document = game_document(
+        algorithm="ppo", game_index=5, seed=seed, board=1, first_player=1,
+        behavior_sha256="7" * 64, decisions=records, result=env.state.result,
+    )
+    path = tmp_path / "old.json"
+    old_header = deepcopy(document)
+    old_header["archive_schema"] = 1
+    with pytest.raises(ValueError, match="archive_schema"):
+        load_game_document(old_header, path=path)
+
+    old_decision = deepcopy(document)
+    for field in ("simulations", "policy_weight", "root_value_sum", "root_visits"):
+        old_decision["decisions"][0].pop(field)
+    with pytest.raises(ValueError, match="fields do not match"):
+        load_game_document(old_decision, path=path)
 
 
 @pytest.mark.parametrize("algorithm", ["ppo", "mcts"])
@@ -199,6 +351,103 @@ def test_complete_game_archive_round_trip(tmp_path, algorithm):
             assert float(archived.policy_target.sum()) == pytest.approx(1.0)
             assert archived.old_value == 0
             assert archived.old_log_prob == 0
+
+
+def test_game_document_matches_write_game_and_replays(tmp_path):
+    seed = 37
+    env, records = _play_random_game(seed, "mcts")
+    path = tmp_path / "batch-000000000.json"
+    expected = {
+        "algorithm": "mcts",
+        "game_index": 5,
+        "seed": seed,
+        "board": 1,
+        "first_player": 1,
+        "behavior_sha256": "e" * 64,
+    }
+    document = game_document(
+        **expected, decisions=records, result=env.state.result,
+    )
+    write_game(path, **expected, decisions=records, result=env.state.result)
+
+    assert read_json(path) == document
+    game = load_game_document(document, path=path, expected=expected)
+    assert game.algorithm == "mcts"
+    assert game.game_index == 5
+    assert game.seed == seed
+    assert game.board == 1
+    assert game.first_player == 1
+    assert game.behavior_sha256 == "e" * 64
+    assert game.rewards == tuple(float(value) for value in env.state.result.payoffs)
+    assert len(game.decisions) == len(records)
+
+
+def test_game_document_batch_round_trip(tmp_path):
+    seed = 39
+    env, records = _play_random_game(seed, "ppo")
+    expected = {
+        "algorithm": "ppo",
+        "game_index": 6,
+        "seed": seed,
+        "board": 1,
+        "first_player": 1,
+        "behavior_sha256": "a" * 64,
+    }
+    document = game_document(
+        **expected, decisions=records, result=env.state.result,
+    )
+    writer = BatchCommitter(tmp_path, kind="selfplay-games")
+    writer.add(6, document)
+    writer.flush()
+    path = tmp_path / "batch-000000000.json"
+
+    game = load_game_document(
+        read_batch(path, kind="selfplay-games")[6],
+        path=path,
+        expected=expected,
+    )
+    assert game.game_index == 6
+    assert game.rewards == tuple(float(value) for value in env.state.result.payoffs)
+    assert len(game.decisions) == len(records)
+
+
+def test_load_game_document_rejects_bad_documents(tmp_path):
+    seed = 41
+    env, records = _play_random_game(seed, "ppo")
+    document = game_document(
+        algorithm="ppo",
+        game_index=9,
+        seed=seed,
+        board=1,
+        first_player=1,
+        behavior_sha256="f" * 64,
+        decisions=records,
+        result=env.state.result,
+    )
+    path = tmp_path / "batch-000000000.json"
+
+    def check_rejected(mutate):
+        tampered = deepcopy(document)
+        mutate(tampered)
+        with pytest.raises(ValueError):
+            load_game_document(tampered, path=path)
+
+    assert len(load_game_document(document, path=path).decisions) == len(records)
+    check_rejected(lambda data: data.__setitem__("ruleset", "other-rules"))
+    check_rejected(lambda data: data.__setitem__("extra", True))
+    check_rejected(lambda data: data["rewards"].__setitem__(0, float("inf")))
+    check_rejected(lambda data: data["result"].__setitem__("winner", 2))
+    check_rejected(lambda data: data["decisions"][0].__setitem__("player", 0))
+    check_rejected(lambda data: data["decisions"][0].__setitem__(
+        "candidate_signature", "0" * 64,
+    ))
+    check_rejected(lambda data: data["decisions"][0].__setitem__(
+        "action_data", {**data["decisions"][0]["action_data"], "kind": "end_turn"},
+    ))
+    check_rejected(lambda data: data["decisions"][0].__setitem__(
+        "policy_target", [1.0],
+    ))
+    check_rejected(lambda data: data["decisions"].pop())
 
 
 def test_tampered_game_is_rejected(tmp_path):

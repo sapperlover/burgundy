@@ -90,6 +90,15 @@
       ["ship", 2, 10], ["ship", 5, 10], ["knowledge", 4, 6], ["mine", 3, 7], ["building", 1, 11], ["animal", 2, 12],
       ["knowledge", 6, 13], ["building", 1, 11], ["building", 2, 11], ["building", 5, 11], ["animal", 6, 12],
       ["mine", 3, 14], ["castle", 4, 15], ["building", 1, 11], ["building", 3, 11]
+    ],
+    "10": [
+      ["knowledge", 6, 0], ["knowledge", 5, 0], ["knowledge", 4, 0], ["castle", 3, 1],
+      ["building", 2, 2], ["building", 1, 2], ["ship", 6, 3], ["animal", 5, 4], ["mine", 4, 5],
+      ["mine", 5, 6], ["building", 4, 2], ["building", 3, 2], ["ship", 1, 3], ["animal", 2, 4], ["ship", 3, 7],
+      ["castle", 6, 8], ["building", 1, 2], ["ship", 2, 9], ["castle", 6, 10], ["knowledge", 5, 11], ["building", 4, 12], ["ship", 1, 7],
+      ["knowledge", 2, 13], ["ship", 5, 9], ["building", 4, 14], ["animal", 3, 15], ["knowledge", 1, 11], ["building", 2, 12],
+      ["building", 6, 14], ["building", 1, 14], ["animal", 2, 15], ["building", 5, 16], ["mine", 6, 17],
+      ["animal", 3, 15], ["animal", 4, 15], ["building", 1, 16], ["castle", 3, 18]
     ]
   },
   "depot_kinds": {

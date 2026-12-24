@@ -15,9 +15,9 @@
 
 `Space(id: int, kind: str, number: int, region: int, neighbors: tuple[int,...])`。
 `Board(id: int, spaces: tuple[Space,...])`。
-`TILES: tuple[Tile,...]`，按 ID 索引（0–163）；`BOARDS: dict[int,Board]`（当前内置初版 1–9）；`DEPOT_KINDS: dict[int,tuple[str,...]]`，双人各 depot 对应的背面颜色（beige/blue/yellow/dgreen/lgreen/grey），引擎显式映射到 kind；`BLACK_DRAW_COUNT=4`。
+`TILES: tuple[Tile,...]`，按 ID 索引（0–163）；`BOARDS: dict[int,Board]`（当前内置完整 1–10 号图池，含 2019 年 BGA 内部 2 号图）；`DEPOT_KINDS: dict[int,tuple[str,...]]`，双人各 depot 对应的背面颜色（beige/blue/yellow/dgreen/lgreen/grey），引擎显式映射到 kind；`BLACK_DRAW_COUNT=4`。
 `KNOWLEDGE_BUILDINGS: dict[int,str]` 对应 16–23 终局建筑；`DATA_FINGERPRINT: str` 为规范 JSON SHA256。
-项目 2 号对应 BGA 10 号。竞技场随机池与版图编号的差异见 [规范数据](catalog_zh-CN.md)。
+项目 2 号对应 BGA 10 号，项目 10 号对应 BGA 2 号（2019 年新增的 2 号图）。竞技场随机池与版图编号的差异见 [规范数据](catalog_zh-CN.md)。
 
 ## 引擎接口
 

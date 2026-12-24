@@ -1,7 +1,8 @@
 from collections import Counter, defaultdict, deque
 import hashlib
+from random import Random
 
-from burgundy import catalog
+from burgundy import BurgundyEnv, catalog
 from burgundy.catalog import (
     BLACK_DRAW_COUNT,
     BOARDS,
@@ -124,7 +125,7 @@ def test_two_player_depots_and_black_depot():
 
 
 def test_catalog_preserves_original_board_ids_and_validates_every_layout():
-    assert set(range(1, 10)) <= BOARDS.keys()
+    assert set(BOARDS.keys()) == set(range(1, 11))
     expected_region_counts = {
         1: 13,
         2: 17,
@@ -148,6 +149,11 @@ def test_catalog_preserves_original_board_ids_and_validates_every_layout():
     # First-edition board 2 is BGA's internal board 10, not the 2019 board 2.
     assert BOARDS[2].spaces[0].kind == "ship"
     assert len({space.region for space in BOARDS[2].spaces}) == 17
+
+    board10 = BOARDS[10]
+    assert board10.spaces[0].kind == "knowledge"
+    assert len({space.region for space in board10.spaces}) == 19
+    assert [space.id for space in board10.spaces if space.kind == "castle"] == [3, 15, 18, 36]
 
 
 def test_neighbors_are_symmetric_and_hexagonal():
@@ -206,3 +212,25 @@ def test_data_fingerprint_matches_canonical_json():
     assert catalog.DATA_FINGERPRINT == expected
     assert len(catalog.DATA_FINGERPRINT) == 64
     assert all(character in "0123456789abcdef" for character in catalog.DATA_FINGERPRINT)
+
+
+def test_board10_completes_a_full_arena_opening_game():
+    env = BurgundyEnv()
+    timestep = env.reset(seed=73, board_ids=10, choose_starting_castles=True)
+    rng = Random(73)
+    opening_players = []
+    decisions = 0
+    while not timestep.terminated:
+        assert decisions < 1000
+        request = timestep.request
+        if request.player not in opening_players and request.legal_actions[0].kind == "choose_starting_castle":
+            opening_players.append(request.player)
+        action = rng.choice(request.legal_actions)
+        timestep = env.step(action)
+        decisions += 1
+
+    assert opening_players == [0, 1]
+    assert env.state.players[0].board_id == 10
+    assert env.state.players[1].board_id == 10
+    assert env.state.result is not None
+    assert decisions >= 100

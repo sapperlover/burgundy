@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "name": "云端 4090 D 第一阶段在线自迭代",
+    "purpose": "在 4090 D 上以较大批量持续采集和迭代 128x2 模型",
+    "seed_segment": "training: seed >= 0"
+  },
+  "algorithm": "mcts",
+  "width": 128,
+  "layers": 2,
+  "heads": 4,
+  "games": 2000,
+  "active_games": 256,
+  "simulations": 128,
+  "search_backend": "native",
+  "epochs": 2,
+  "batch_size": 256,
+  "learning_rate": 2e-5,
+  "cache_mib": 4096,
+  "training_workers": 4,
+  "history_games": 10000,
+  "holdout_games": 200,
+  "eval_pairs": 500,
+  "eval_simulations": 64,
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

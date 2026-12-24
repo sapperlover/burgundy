@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "name": "本地快速工程冒烟",
+    "purpose": "在单机上用 native 搜索快速验证采集、更新、评测与恢复链路",
+    "seed_segment": "training: seed >= 0"
+  },
+  "algorithm": "mcts",
+  "width": 64,
+  "layers": 2,
+  "heads": 4,
+  "games": 8,
+  "active_games": 8,
+  "simulations": 32,
+  "search_backend": "native",
+  "epochs": 2,
+  "batch_size": 128,
+  "learning_rate": 3e-4,
+  "cache_mib": 512,
+  "training_workers": 0,
+  "history_games": 16,
+  "holdout_games": 4,
+  "eval_pairs": 4,
+  "eval_simulations": 16,
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

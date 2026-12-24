@@ -1,6 +1,7 @@
 # Python environments, builds and tool output
 __pycache__/
 *.py[cod]
+*.so
 *.egg-info/
 .venv/
 .pytest_cache/

@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "name": "大池从零离线扩模",
+    "purpose": "使用大池历史对局从零训练更大的 256x4 模型，不混入在线历史",
+    "seed_segment": "training: seed >= 0"
+  },
+  "algorithm": "mcts",
+  "width": 256,
+  "layers": 4,
+  "heads": 8,
+  "games": 20000,
+  "active_games": 256,
+  "simulations": 128,
+  "search_backend": "native",
+  "epochs": 2,
+  "batch_size": 256,
+  "learning_rate": 1e-4,
+  "cache_mib": 12288,
+  "training_workers": 4,
+  "history_games": 0,
+  "eval_pairs": 1000,
+  "eval_simulations": 128,
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

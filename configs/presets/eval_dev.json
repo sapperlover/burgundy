@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "name": "日常开发监控评测",
+    "purpose": "使用 DEV 种子段监控开发中的模型变化",
+    "seed_segment": "dev: seed >= 100000"
+  },
+  "pairs": 500,
+  "seed": 100000,
+  "board": null,
+  "simulations": 64,
+  "opponent_simulations": 0,
+  "search_backend": "native",
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

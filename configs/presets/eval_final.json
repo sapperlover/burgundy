@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "name": "独立未见种子终审评测",
+    "purpose": "使用未参与开发决策的 FINAL 种子段做最终配对评测",
+    "seed_segment": "final: seed >= 500000"
+  },
+  "pairs": 2000,
+  "seed": 500000,
+  "board": null,
+  "simulations": 128,
+  "opponent_simulations": 128,
+  "search_backend": "native",
+  "cpuct": 1.0,
+  "fpu_reduction": 0.3,
+  "max_round_crossings": 1,
+  "cpw_k": 1.0,
+  "cpw_alpha": 0.5
+}

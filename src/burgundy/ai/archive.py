@@ -11,18 +11,21 @@ from pathlib import Path
 import re
 from typing import Any
 
+import numpy as np
 import torch
 
+from .. import native
 from ..catalog import BOARDS, DATA_FINGERPRINT
 from ..env import BurgundyEnv, DecisionRequest
 from ..identity import RULESET_ID, SCHEMA_VERSION
 from ..model import Action, GameResult
 from ..serialization import action_from_dict, action_to_dict
+from .compact_cache import CompactGame
 from .encoding import ENCODING_VERSION, EncodedDecision, encode
 from .run_files import atomic_json, read_json
 
 
-ARCHIVE_SCHEMA_VERSION = 1
+ARCHIVE_SCHEMA_VERSION = 2
 ARCHIVE_IDENTITY = {
     "archive_schema": ARCHIVE_SCHEMA_VERSION,
     "ruleset": RULESET_ID,
@@ -34,15 +37,33 @@ ARCHIVE_IDENTITY = {
 _ALGORITHMS = frozenset({"ppo", "mcts"})
 _DECISION_FIELDS = frozenset({
     "player", "action", "action_data", "candidate_count", "candidate_signature",
-    "old_value", "old_log_prob", "policy_target",
+    "old_value", "old_log_prob", "policy_target", "simulations", "policy_weight",
+    "root_value_sum", "root_visits",
 })
 _HEADER_FIELDS = frozenset({
     *ARCHIVE_IDENTITY,
     "algorithm", "game_index", "seed", "board", "first_player", "behavior_sha256",
 })
+_GAME_FIELDS = frozenset({*_HEADER_FIELDS, "rewards", "result", "decisions"})
 _SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
 _ACTION_FIELDS = tuple(field.name for field in fields(Action))
 _ACTION_VALUES = attrgetter(*_ACTION_FIELDS)
+
+
+@dataclass(frozen=True, slots=True)
+class PlayedDecision:
+    """CPU-side decision data handed off before computing its archive digest."""
+
+    player: int
+    legal_actions: tuple[Action, ...]
+    index: int
+    old_value: float
+    old_log_prob: float
+    policy_target: tuple[float, ...] | None
+    simulations: int = 0
+    policy_weight: float = 1.0
+    root_value_sum: float = 0.0
+    root_visits: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,6 +74,10 @@ class ArchivedDecision:
     old_value: float
     old_log_prob: float
     policy_target: torch.Tensor | None
+    simulations: int = 0
+    policy_weight: float = 1.0
+    root_value_sum: float = 0.0
+    root_visits: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,13 +175,58 @@ def _policy_target_list(value: Any, count: int, path: Path) -> list[float] | Non
     return [float(number) for number in values]
 
 
+def _search_metadata(
+    *,
+    simulations: Any,
+    policy_weight: Any,
+    root_value_sum: Any,
+    root_visits: Any,
+    candidate_count: int,
+    prefix: str,
+    path: Path,
+) -> tuple[int, float, float, int]:
+    simulations = _integer(simulations, f"{prefix}simulations", path, minimum=0)
+    policy_weight = _finite_float(policy_weight, f"{prefix}policy_weight", path)
+    root_value_sum = _finite_float(root_value_sum, f"{prefix}root_value_sum", path)
+    root_visits = _integer(root_visits, f"{prefix}root_visits", path, minimum=0)
+
+    if not 0.0 <= policy_weight <= 1.0:
+        raise _location(path, f"{prefix}policy_weight must be in [0, 1]")
+    if root_visits == 0:
+        if root_value_sum != 0.0:
+            raise _location(
+                path, f"{prefix}root_value_sum must be zero when root_visits is zero",
+            )
+    else:
+        if abs(root_value_sum) > root_visits + 1e-6:
+            raise _location(
+                path, f"{prefix}root_value_sum is too large for root_visits",
+            )
+        if simulations < root_visits:
+            raise _location(
+                path, f"{prefix}simulations must be at least root_visits",
+            )
+    if candidate_count == 1 and (
+        simulations != 0 or root_visits != 0 or root_value_sum != 0.0 or policy_weight != 0.0
+    ):
+        raise _location(
+            path,
+            f"{prefix}forced decision must have zero search metadata and policy weight",
+        )
+    return simulations, policy_weight, root_value_sum, root_visits
+
+
 def decision_record(
     request: DecisionRequest,
     index: int,
     *,
     old_value: float = 0.0,
     old_log_prob: float = 0.0,
-    policy_target: torch.Tensor | None = None,
+    policy_target: torch.Tensor | tuple[float, ...] | None = None,
+    simulations: int = 0,
+    policy_weight: float | None = None,
+    root_value_sum: float = 0.0,
+    root_visits: int = 0,
 ) -> dict:
     """Encode one decision without retaining the state or candidate tensors."""
 
@@ -172,6 +242,17 @@ def decision_record(
     target = _policy_target_list(policy_target, len(request.legal_actions), path)
     old_value = _finite_float(old_value, "old_value", path)
     old_log_prob = _finite_float(old_log_prob, "old_log_prob", path)
+    if policy_weight is None:
+        policy_weight = 1.0 if len(request.legal_actions) > 1 else 0.0
+    simulations, policy_weight, root_value_sum, root_visits = _search_metadata(
+        simulations=simulations,
+        policy_weight=policy_weight,
+        root_value_sum=root_value_sum,
+        root_visits=root_visits,
+        candidate_count=len(request.legal_actions),
+        prefix="",
+        path=path,
+    )
     return {
         "player": player,
         "action": index,
@@ -181,6 +262,10 @@ def decision_record(
         "old_value": old_value,
         "old_log_prob": old_log_prob,
         "policy_target": target,
+        "simulations": simulations,
+        "policy_weight": policy_weight,
+        "root_value_sum": root_value_sum,
+        "root_visits": root_visits,
     }
 
 
@@ -222,10 +307,21 @@ def _normalise_decision(
     if old_log_prob > 0:
         raise _location(path, f"decision {position} old_log_prob must not be positive")
     target = _policy_target_list(record["policy_target"], candidate_count, path)
+    simulations, policy_weight, root_value_sum, root_visits = _search_metadata(
+        simulations=record["simulations"],
+        policy_weight=record["policy_weight"],
+        root_value_sum=record["root_value_sum"],
+        root_visits=record["root_visits"],
+        candidate_count=candidate_count,
+        prefix=f"decision {position} ",
+        path=path,
+    )
 
     if algorithm == "ppo":
         if target is not None:
             raise _location(path, f"decision {position} mixes PPO metadata with a policy target")
+        if simulations != 0 or root_visits != 0 or root_value_sum != 0.0:
+            raise _location(path, f"decision {position} PPO decision has MCTS search metadata")
     elif target is None:
         raise _location(path, f"decision {position} MCTS decision is missing its policy target")
     elif old_value != 0.0 or old_log_prob != 0.0:
@@ -240,6 +336,10 @@ def _normalise_decision(
         "old_value": old_value,
         "old_log_prob": old_log_prob,
         "policy_target": target,
+        "simulations": simulations,
+        "policy_weight": policy_weight,
+        "root_value_sum": root_value_sum,
+        "root_visits": root_visits,
     }
 
 
@@ -294,7 +394,11 @@ def _result_payload(result: GameResult, path: Path) -> tuple[list[float], dict[s
     winner = _integer(result.winner, "result.winner", path, minimum=0)
     if winner not in (0, 1):
         raise _location(path, "result.winner must be 0 or 1")
+    if scores[0] != scores[1] and winner != int(scores[1] > scores[0]):
+        raise _location(path, "result.winner does not match the final scores")
     payoffs = _pair(result.payoffs, "result.payoffs", path, integer=False)
+    if payoffs[winner] != 1 or payoffs[1 - winner] != -1:
+        raise _location(path, "result.payoffs do not match the winner")
     rewards = [float(payoffs[0]), float(payoffs[1])]
     return rewards, {
         "scores": list(scores),
@@ -304,8 +408,7 @@ def _result_payload(result: GameResult, path: Path) -> tuple[list[float], dict[s
     }
 
 
-def write_game(
-    path: Path,
+def _game_document(
     *,
     algorithm: str,
     game_index: int,
@@ -315,10 +418,8 @@ def write_game(
     behavior_sha256: str,
     decisions: list[dict],
     result: GameResult,
-) -> None:
-    """Atomically write one identity-tagged complete game archive."""
-
-    path = Path(path)
+    path: Path,
+) -> dict[str, Any]:
     header = _normalise_header(
         algorithm=algorithm,
         game_index=game_index,
@@ -342,6 +443,78 @@ def write_game(
         "result": result_data,
         "decisions": normalised,
     }
+    return document
+
+
+def game_document(
+    *,
+    algorithm: str,
+    game_index: int,
+    seed: int,
+    board: int,
+    first_player: int,
+    behavior_sha256: str,
+    decisions: list[dict],
+    result: GameResult,
+) -> dict:
+    """Build one identity-tagged complete game archive document."""
+
+    return _game_document(
+        algorithm=algorithm,
+        game_index=game_index,
+        seed=seed,
+        board=board,
+        first_player=first_player,
+        behavior_sha256=behavior_sha256,
+        decisions=decisions,
+        result=result,
+        path=Path("<game>"),
+    )
+
+
+def prepare_game_record(record: dict) -> dict:
+    """Validate the completed game in the archive writer before publication."""
+    decisions = [
+        decision_record(
+            DecisionRequest(decision.player, {}, decision.legal_actions), decision.index,
+            old_value=decision.old_value, old_log_prob=decision.old_log_prob,
+            policy_target=decision.policy_target,
+            simulations=decision.simulations,
+            policy_weight=decision.policy_weight,
+            root_value_sum=decision.root_value_sum,
+            root_visits=decision.root_visits,
+        )
+        for decision in record["decisions"]
+    ]
+    return game_document(**{**record, "decisions": decisions})
+
+
+def write_game(
+    path: Path,
+    *,
+    algorithm: str,
+    game_index: int,
+    seed: int,
+    board: int,
+    first_player: int,
+    behavior_sha256: str,
+    decisions: list[dict],
+    result: GameResult,
+) -> None:
+    """Atomically write one identity-tagged complete game archive."""
+
+    path = Path(path)
+    document = _game_document(
+        algorithm=algorithm,
+        game_index=game_index,
+        seed=seed,
+        board=board,
+        first_player=first_player,
+        behavior_sha256=behavior_sha256,
+        decisions=decisions,
+        result=result,
+        path=path,
+    )
     atomic_json(path, document)
 
 
@@ -394,13 +567,16 @@ def _read_outcome(
     return rewards, scores, occupied, winner, payoffs
 
 
-def load_game(path: Path, *, expected: dict | None = None) -> ArchivedGame:
-    """Load an archive and verify its complete deterministic replay."""
+def load_game_document(
+    document: dict, *, path: Path, expected: dict | None = None,
+) -> ArchivedGame:
+    """Verify a game archive document through complete deterministic replay."""
 
     path = Path(path)
-    document = read_json(path)
     if not isinstance(document, dict):
         raise _location(path, "archive must be a JSON object")
+    if set(document) != _GAME_FIELDS:
+        raise _location(path, "archive fields do not match schema")
     header = _read_header(document, path)
     _check_expected(header, expected, path)
     rewards, scores, occupied, winner, payoffs = _read_outcome(document, path)
@@ -442,6 +618,10 @@ def load_game(path: Path, *, expected: dict | None = None) -> ArchivedGame:
             policy_target=(
                 None if target is None else torch.tensor(target, dtype=torch.float32)
             ),
+            simulations=record["simulations"],
+            policy_weight=record["policy_weight"],
+            root_value_sum=record["root_value_sum"],
+            root_visits=record["root_visits"],
         ))
         timestep = environment.step(request.legal_actions[action_index])
 
@@ -471,7 +651,132 @@ def load_game(path: Path, *, expected: dict | None = None) -> ArchivedGame:
     )
 
 
+def load_game(path: Path, *, expected: dict | None = None) -> ArchivedGame:
+    """Load an archive and verify its complete deterministic replay."""
+
+    path = Path(path)
+    document = read_json(path)
+    return load_game_document(document, path=path, expected=expected)
+
+
+def load_compact_game_document(
+    document: dict, *, path: Path, expected: dict | None = None,
+) -> CompactGame:
+    """Verify an archive through native replay and retain only compact arrays."""
+
+    path = Path(path)
+    if not isinstance(document, dict):
+        raise _location(path, "archive must be a JSON object")
+    if set(document) != _GAME_FIELDS:
+        raise _location(path, "archive fields do not match schema")
+    header = _read_header(document, path)
+    _check_expected(header, expected, path)
+    rewards, scores, occupied, winner, payoffs = _read_outcome(document, path)
+
+    raw_decisions = document.get("decisions")
+    if not isinstance(raw_decisions, list) or not raw_decisions:
+        raise _location(path, "decisions must be a non-empty list")
+
+    records = [
+        _normalise_decision(raw_record, header["algorithm"], position, path)
+        for position, raw_record in enumerate(raw_decisions)
+    ]
+    steps = len(records)
+    action_indices = np.asarray([record["action"] for record in records], dtype=np.int32)
+    positions = np.empty((steps, native.PUBLIC_POSITION_SIZE), dtype=np.uint8)
+    candidate_counts = np.empty(steps, dtype=np.uint16)
+    players = np.empty(steps, dtype=np.uint8)
+    try:
+        replay_scores, replay_occupied, replay_winner, replay_payoffs = (
+            native.replay_archive_to_public_positions(
+                header["seed"],
+                header["board"],
+                header["first_player"],
+                action_indices,
+                positions,
+                candidate_counts,
+                players,
+            )
+        )
+    except (IndexError, RuntimeError, ValueError) as error:
+        raise _location(path, f"replay failed: {error}") from error
+
+    for position, record in enumerate(records):
+        if int(players[position]) != record["player"]:
+            raise _location(path, f"decision {position} player mismatch")
+        if int(candidate_counts[position]) != record["candidate_count"]:
+            raise _location(path, f"decision {position} candidate count mismatch")
+    if tuple(replay_scores) != scores:
+        raise _location(path, "result scores mismatch")
+    if tuple(replay_occupied) != occupied:
+        raise _location(path, "result occupied mismatch")
+    if replay_winner != winner:
+        raise _location(path, "result winner mismatch")
+    replay_payoffs_tuple = tuple(float(value) for value in replay_payoffs)
+    if replay_payoffs_tuple != tuple(payoffs):
+        raise _location(path, "result payoffs mismatch")
+    if replay_payoffs_tuple != tuple(rewards):
+        raise _location(path, "rewards mismatch")
+
+    actions = np.asarray([record["action"] for record in records], dtype=np.uint16)
+    old_values = np.asarray([record["old_value"] for record in records], dtype=np.float32)
+    old_log_probs = np.asarray(
+        [record["old_log_prob"] for record in records], dtype=np.float32,
+    )
+    policy_weights = np.asarray(
+        [record["policy_weight"] for record in records], dtype=np.float32,
+    )
+    root_value_sums = np.asarray(
+        [record["root_value_sum"] for record in records], dtype=np.float32,
+    )
+    root_visits = np.asarray([record["root_visits"] for record in records], dtype=np.int32)
+    simulations = np.asarray([record["simulations"] for record in records], dtype=np.int32)
+    advantages = np.zeros(steps, dtype=np.float32)
+    value_targets = np.zeros(steps, dtype=np.float32)
+
+    if header["algorithm"] == "mcts":
+        offsets64 = np.zeros(steps + 1, dtype=np.int64)
+        np.cumsum(candidate_counts, dtype=np.int64, out=offsets64[1:])
+        if offsets64[-1] > np.iinfo(np.int32).max:
+            raise _location(path, "policy target offsets exceed int32 range")
+        policy_target_offsets = offsets64.astype(np.int32)
+        policy_targets_flat = np.concatenate([
+            np.asarray(record["policy_target"], dtype=np.float32) for record in records
+        ])
+    else:
+        policy_target_offsets = np.zeros(steps + 1, dtype=np.int32)
+        policy_targets_flat = np.empty(0, dtype=np.float32)
+
+    return CompactGame(
+        algorithm=header["algorithm"],
+        positions=positions,
+        players=players,
+        actions=actions,
+        candidate_counts=candidate_counts,
+        old_values=old_values,
+        old_log_probs=old_log_probs,
+        advantages=advantages,
+        value_targets=value_targets,
+        policy_weights=policy_weights,
+        root_value_sums=root_value_sums,
+        root_visits=root_visits,
+        simulations=simulations,
+        policy_target_offsets=policy_target_offsets,
+        policy_targets_flat=policy_targets_flat,
+        rewards=tuple(float(value) for value in rewards),
+    )
+
+
+def load_compact_game(path: Path, *, expected: dict | None = None) -> CompactGame:
+    """Load a verified archive directly into compact NumPy arrays."""
+
+    path = Path(path)
+    document = read_json(path)
+    return load_compact_game_document(document, path=path, expected=expected)
+
+
 __all__ = [
     "ARCHIVE_IDENTITY", "ARCHIVE_SCHEMA_VERSION", "ArchivedDecision", "ArchivedGame",
-    "decision_record", "load_game", "write_game",
+    "decision_record", "game_document", "load_compact_game", "load_compact_game_document",
+    "load_game", "load_game_document", "write_game",
 ]

@@ -2,7 +2,7 @@
 
 ## 1. 审查范围
 
-本次只核对 2011 基础版、双人、玩家版图 1–9。依据为：
+规则玩法以 2011 基础版、双人、玩家版图 1–9 为准；完整竞技场随机池为项目 1–10，其中 10 号图为 2019 年新增的 BGA 内部 2 号布局，仅纳入版图数据核对。依据为：
 
 - `docs/references/castles-of-burgundy-2011-rulebook-en.pdf` 及对应文本；
 - `docs/references/bga/castlesofburgundy.game.php` 的初版分支；
@@ -15,7 +15,7 @@
 - **BGA 佐证**：BGA 初版分支实现或初版提示支持。
 - **实现约定**：公开文字不能唯一决定，由引擎契约或项目采用口径固定。
 
-本次未运行代码测试，也未研究 2019 版、扩展、训练或性能。
+本次未运行代码测试，也未研究 2019 版规则差异、扩展、训练或性能。
 
 ## 2. 覆盖核对
 
@@ -94,7 +94,7 @@
 
 | 对照项 | 结论 | 依据 |
 | --- | --- | --- |
-| 同图与版图目录 | BGA 同图分支从内部 1–10 中抽一次，包含 8 号。项目从已加载目录抽一次，内置初版 1–9。项目 2 对应 BGA 10，额外的 BGA 2 是 2019 年新增版图。 | `gameoptions.inc.php` 的选项 100；`castlesofburgundy.game.php` 的 `stSetupVariant`；[版图目录](catalog_zh-CN.md) |
+| 同图与版图目录 | BGA 同图分支从内部 1–10 中抽一次，包含 8 号。项目从已加载目录抽一次，内置完整 1–10；项目 2 对应 BGA 10，项目 10 对应 2019 年新增的 BGA 2。 | `gameoptions.inc.php` 的选项 100；`castlesofburgundy.game.php` 的 `stSetupVariant`；[版图目录](catalog_zh-CN.md) |
 | 起始城堡 | 竞技场双方各自选格，双方提交前互相不可见，完成后补库与掷骰。项目逐方决策路径执行同一信息边界。 | `states.inc.php` 的 `STATE_SETUP_CHOICES`；`castlesofburgundy.game.php` 的 `getAllDatas`、`chooseStartingCastle`、`stNewPhase` |
 | 板块组成 | 对照每个板块的种类、子类、动物数量和黑背，164 张完全一致。黑背 40 张，含建筑 16、动物 8、知识 6、船 6、城堡 2、矿 2。黑背知识编号为 7、12、14、15、24、25。 | `material.inc.php` 的 `tile`；项目 `tiles.json` |
 | 阶段补库 | 双人每阶段 6 个编号库各 2 张，共 12 张，黑库从剩余黑背袋抽 4 张，无逐类配额。未取走的公共板块在下阶段弃置。每阶段公开 5 件货物，逐轮由白骰决定分发库。 | `material.inc.php` 的 `tilesDrawnPerType`；`castlesofburgundy.game.php` 的 `stNewPhase`、`stNewRound` |
